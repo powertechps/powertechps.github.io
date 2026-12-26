@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الفرق الطلابية والشركاء | Power Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/assets.css">
+    <style>
+        .pt-partner-hero {
+            padding: clamp(36px, 5vw, 58px) 0 clamp(60px, 7vw, 84px);
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .pt-partner-main {
+            position: relative;
+            z-index: 3;
+            margin-top: -42px;
+            padding-bottom: 64px;
+        }
+
+        .partner-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        .pt-partner-input-wrap {
+            position: relative;
+        }
+
+        .pt-partner-input-icon {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        .pt-partner-input {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 42px 12px 14px;
+            font-weight: 700;
+            color: #0f172a;
+            transition: all 0.2s ease;
+        }
+
+        .pt-partner-input:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .pt-partner-login-btn {
+            background: linear-gradient(135deg, #2563eb, #0d6efd);
+            border: none;
+            padding: 13px 24px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pt-partner-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35);
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            border-color: #93c5fd;
+        }
+
+        .pt-stat-mini-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .pt-partner-table-wrap {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .pt-partner-table-wrap thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 0.85rem;
+            font-weight: 800;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 14px;
+        }
+
+        .pt-partner-table-wrap tbody td {
+            padding: 12px 14px;
+        }
+
+        @media (max-width: 575.98px) {
+            .pt-partner-main {
+                margin-top: -32px;
+            }
+            .partner-card {
+                border-radius: 20px;
+            }
+            .stat-box {
+                padding: 1rem 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body class="pt-home-body">
+
+<!-- شريط التنقل الزجاجي المتجاوب -->
+<nav class="navbar navbar-expand-lg pt-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech Logo" class="pt-brand-logo">
+            <span class="pt-brand-name">Power Tech</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+            <a href="cart.html" class="pt-nav-cart-btn d-none d-sm-inline-flex" aria-label="سلة المشتريات">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="d-none d-md-inline">السلة</span>
+            </a>
+            <button class="navbar-toggler pt-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="فتح القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 pt-nav-list">
+                <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#modern-categories-target">المنتجات والأقسام</a></li>
+                <li class="nav-item"><a class="nav-link" href="tools.html">المعدات والأدوات</a></li>
+                <li class="nav-item"><a class="nav-link" href="educational-kits.html">الحقائب التعليمية</a></li>
+                <li class="nav-item"><a class="nav-link" href="pcb.html">خدمات PCB</a></li>
+                <li class="nav-item"><a class="nav-link" href="track-order.html">تتبع طلبي</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- القسم الترحيبي لبوابة الفرق الطلابية -->
+<header class="hero-section pt-hero pt-partner-hero">
+    <div class="pt-hero-grid-bg" aria-hidden="true"></div>
+    <div class="pt-hero-glow pt-hero-glow-1" aria-hidden="true"></div>
+    <div class="pt-hero-glow pt-hero-glow-2" aria-hidden="true"></div>
+
+    <div class="container position-relative z-2">
+        <div class="pt-hero-badge mb-3">
+            <span class="pt-pulse-dot"></span>
+            <span>برنامج الشراكة والدعم الطلابي</span>
+        </div>
+        <h1 class="pt-hero-title mb-2">
+            بوابة <span class="pt-gradient-text">الفرق الطلابية والشركاء</span>
+        </h1>
+        <p class="pt-hero-subtitle mx-auto mb-0">
+            تابع إحصائيات المشتريات عبر كود فريقك، النقاط المكتسبة، ونسبة الخصم المخصصة لفريقكم بكل سهولة.
+        </p>
+    </div>
+</header>
+
+<main class="pt-partner-main">
+    <div class="container" style="max-width: 860px;">
+        <!-- بطاقة تسجيل الدخول -->
+        <div id="partnerLoginCard" class="partner-card p-4 p-md-5 mx-auto" style="max-width: 480px;">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3" style="width:64px;height:64px;font-size:1.7rem;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4 class="fw-bold text-dark mb-1">تسجيل دخول الفريق</h4>
+                <p class="text-muted small mb-0">أدخل كود الفريق ورمز الدخول (PIN) لعرض لوحة الإحصائيات</p>
+            </div>
+
+            <div id="partnerLoginError" class="alert alert-danger rounded-4 small py-2 px-3 d-none mb-3"></div>
+
+            <form id="partnerLoginForm">
+                <div class="mb-3">
+                    <label class="form-label fw-bold small text-secondary" for="partnerCodeInput">كود الفريق</label>
+                    <div class="pt-partner-input-wrap">
+                        <i class="fas fa-ticket-alt pt-partner-input-icon"></i>
+                        <input type="text" id="partnerCodeInput" class="form-control pt-partner-input text-uppercase text-center" dir="ltr" placeholder="TEAM2026" required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-secondary" for="partnerPinInput">رمز الدخول (PIN)</label>
+                    <div class="pt-partner-input-wrap">
+                        <i class="fas fa-lock pt-partner-input-icon"></i>
+                        <input type="password" id="partnerPinInput" class="form-control pt-partner-input text-center" dir="ltr" placeholder="••••" required>
+                    </div>
+                </div>
+                <button type="submit" id="btnPartnerLogin" class="btn btn-primary pt-partner-login-btn w-100 rounded-pill fw-bold">
+                    <i class="fas fa-sign-in-alt me-2"></i> عرض الإحصائيات
+                </button>
+            </form>
+
+            <div class="text-center mt-4 pt-3 border-top">
+                <p class="small text-muted mb-2">ليس لديكم كود فريق طلابي بعد؟</p>
+                <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-bold" onclick="openWhatsApp('مرحباً! نحن فريق طلابي ونرغب في الحصول على كود شراكة وخصم خاص.')">
+                    <i class="fab fa-whatsapp me-1"></i> اطلب كود شراكة لفريقك
+                </button>
+            </div>
+        </div>
+
+        <!-- لوحة إحصائيات الفريق -->
+        <div id="partnerDashboardCard" class="partner-card p-4 p-md-5 d-none">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pb-3 mb-4 border-bottom">
+                <div>
+                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-1 mb-2" id="partnerCodeBadge">CODE</span>
+                    <h4 class="fw-bold mb-0 text-dark" id="partnerTeamTitle">اسم الفريق</h4>
+                </div>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold" onclick="logoutPartner()">
+                    <i class="fas fa-sign-out-alt me-1"></i> تسجيل خروج
+                </button>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <div class="pt-stat-mini-icon bg-primary bg-opacity-10 text-primary">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="small text-muted mb-1">عدد الطلبات</div>
+                        <div class="fs-3 fw-bold text-primary" id="statOrdersCount">0</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <div class="pt-stat-mini-icon bg-success bg-opacity-10 text-success">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="small text-muted mb-1">إجمالي النقاط</div>
+                        <div class="fs-3 fw-bold text-success" id="statTotalPoints">0</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <div class="pt-stat-mini-icon bg-warning bg-opacity-10 text-warning">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <div class="small text-muted mb-1">نسبة الخصم</div>
+                        <div class="fs-3 fw-bold text-dark" id="statDiscountPct">0%</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <div class="pt-stat-mini-icon bg-info bg-opacity-10 text-info">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="small text-muted mb-1">إجمالي المبيعات</div>
+                        <div class="fs-4 fw-bold text-info" id="statTotalSales">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <h6 class="fw-bold mb-3 text-dark"><i class="fas fa-receipt text-primary me-1"></i> أحدث الطلبات عبر كودكم</h6>
+            <div class="pt-partner-table-wrap">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>التاريخ</th>
+                                <th>قيمة الطلب</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="partnerOrdersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- التذييل الفخم -->
+<footer class="main-footer pt-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech" class="pt-footer-logo">
+                    <h5 class="mb-0">Power Tech</h5>
+                </div>
+                <p class="pt-footer-about">متجر متخصص في توفير المكونات الإلكترونية الأصلية، المعدات، الحقائب التعليمية، وخدمات تصنيع اللوحات المطبوعة.</p>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <h5>روابط سريعة</h5>
+                <ul class="pt-footer-links">
+                    <li><a href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a href="index.html#modern-categories-target">المنتجات والأقسام</a></li>
+                    <li><a href="educational-kits.html">الحقائب التعليمية</a></li>
+                    <li><a href="tools.html">المعدات والأدوات</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <h5>خدماتنا</h5>
+                <ul class="pt-footer-links">
+                    <li><a href="pcb.html">خدمات PCB</a></li>
+                    <li><a href="track-order.html">تتبع طلبي</a></li>
+                    <li><a href="partner.html">بوابة الفرق الطلابية</a></li>
+                    <li><a href="cart.html">سلة المشتريات</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5>تابعنا</h5>
+                <div class="social-icons d-flex gap-2 mt-2">
+                    <a href="https://facebook.com/shop.powertech" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/shop.powertech" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/970567900922" target="_blank" rel="noopener noreferrer" onclick="openWhatsApp(); return false;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p class="mb-0">&copy; 2026 Power Tech. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+</footer>
+
+<a href="cart.html" class="floating-cart-btn" aria-label="سلة المشتريات">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-badge" id="floating-cart-badge">0</span>
+</a>
+
+<a href="https://wa.me/970567900922" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" aria-label="تواصل عبر واتساب" onclick="openWhatsApp(); return false;">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/partner.js"></script>
+</body>
+</html>

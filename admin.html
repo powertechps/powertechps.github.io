@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>لوحة تحكم المتجر | Power Tech Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<!-- Admin Lock Overlay -->
+<div id="adminLockOverlay" class="admin-lock-overlay">
+    <div class="admin-lock-card">
+        <div class="admin-lock-brand mb-4">
+            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech">
+            <h4 class="fw-bold mb-1 text-dark">لوحة تحكم Power Tech</h4>
+            <p class="text-muted small mb-0">بوابة الإدارة الآمنة المتصلة بـ Google Sheets</p>
+        </div>
+
+        <!-- Checking State -->
+        <div id="lockCheckingState" class="py-4 text-center">
+            <div class="spinner-border text-primary mb-3" role="status"></div>
+            <div class="fw-bold text-dark">جاري التحقق من حالة الحماية والاتصال...</div>
+            <div class="small text-muted mt-1">يرجى الانتظار لحظات</div>
+        </div>
+
+        <!-- PIN Form State -->
+        <form id="adminLockForm" class="d-none">
+            <div class="alert alert-danger py-2 px-3 small d-none mb-3" id="lockErrorAlert"></div>
+
+            <div class="mb-3 text-end">
+                <label class="form-label fw-bold small" for="lockPinInput">
+                    <i class="fas fa-shield-halved text-primary me-1"></i> رمز الحماية (ADMIN_PIN)
+                </label>
+                <div class="input-group input-group-lg">
+                    <input type="password" id="lockPinInput" class="form-control text-center fw-bold" dir="ltr" autocomplete="current-password" placeholder="أدخل رمز الإدارة" required>
+                    <button type="button" class="btn btn-outline-secondary" id="btnToggleLockPin" title="إظهار / إخفاء الرمز">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm mb-2" id="btnUnlockAdmin">
+                <i class="fas fa-unlock-alt me-2"></i> فتح لوحة التحكم
+            </button>
+        </form>
+
+        <!-- Connection Error State -->
+        <div id="lockErrorState" class="d-none text-center">
+            <div class="alert alert-danger small text-end mb-3" id="lockConnectionErrorText"></div>
+            <div class="d-grid gap-2">
+                <button type="button" class="btn btn-primary rounded-pill fw-bold" id="btnRetryLockConnection">
+                    <i class="fas fa-rotate-right me-1"></i> إعادة المحاولة
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top text-center">
+            <a href="index.html" class="small text-muted text-decoration-none">
+                <i class="fas fa-arrow-right me-1"></i> العودة إلى واجهة المتجر
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="admin-shell is-locked" id="adminShell">
+    <!-- Desktop Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech">
+            <div>
+                <div class="fw-bold fs-6 text-white">Power Tech</div>
+                <div class="small text-secondary">لوحة إدارة المتجر</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav" id="desktopSidebarNav">
+            <button class="sidebar-link active" data-view="overview">
+                <i class="fas fa-chart-pie"></i>
+                <span>نظرة عامة</span>
+            </button>
+            <button class="sidebar-link" data-view="products">
+                <i class="fas fa-microchip"></i>
+                <span>المنتجات</span>
+                <span class="badge bg-primary rounded-pill" id="navProductsCount">0</span>
+            </button>
+            <button class="sidebar-link" data-view="categories">
+                <i class="fas fa-sitemap"></i>
+                <span>التصنيفات والصور</span>
+                <span class="badge bg-secondary rounded-pill" id="navCategoriesCount">0</span>
+            </button>
+            <button class="sidebar-link" data-view="kits">
+                <i class="fas fa-boxes-stacked"></i>
+                <span>الحقائب التعليمية</span>
+                <span class="badge bg-success rounded-pill" id="navKitsCount">0</span>
+            </button>
+            <button class="sidebar-link" data-view="orders">
+                <i class="fas fa-receipt"></i>
+                <span>الطلبات المؤرشفة</span>
+                <span class="badge bg-warning text-dark rounded-pill" id="navOrdersCount">0</span>
+            </button>
+            <button class="sidebar-link" data-view="coupons">
+                <i class="fas fa-ticket-alt"></i>
+                <span>أكواد الخصم والفرق</span>
+                <span class="badge bg-info text-dark rounded-pill" id="navCouponsCount">0</span>
+            </button>
+            <button class="sidebar-link" data-view="settings">
+                <i class="fas fa-sliders"></i>
+                <span>الإعدادات والربط</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer d-grid gap-2">
+            <button type="button" class="btn btn-outline-warning btn-sm w-100 rounded-pill d-none" id="btnSidebarLockDashboard" onclick="lockDashboard()">
+                <i class="fas fa-lock me-1"></i> قفل اللوحة
+            </button>
+            <a href="index.html" target="_blank" class="btn btn-outline-light btn-sm w-100 rounded-pill">
+                <i class="fas fa-external-link-alt me-1"></i> فتح واجهة المتجر
+            </a>
+        </div>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileSidebar" style="background:#0f172a;">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title fw-bold">Power Tech Admin</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <div id="mobileSidebarNav">
+                <button class="sidebar-link active" data-view="overview" data-bs-dismiss="offcanvas">
+                    <i class="fas fa-chart-pie"></i><span>نظرة عامة</span>
+                </button>
+                <button class="sidebar-link" data-view="products" data-bs-dismiss="offcanvas">
+                    <i class="fas fa-microchip"></i><span>المنتجات</span>
+                </button>
+                <button class="sidebar-link" data-view="categories" data-bs-dismiss="offcanvas">
+                    <i class="fas fa-sitemap"></i><span>التصنيفات والصور</span>
+                </button>
+                <button class="sidebar-link" data-view="kits" data-bs-dismiss="offcanvas">
+                    <i class="fas fa-boxes-stacked"></i><span>الحقائب التعليمية</span>
+                </button>
+                <button class="sidebar-link" data-view="orders" data-bs-dismiss="offcanvas">
+                    <i class="fas fa-receipt"></i><span>الطلبات المؤرشفة</span>
+                </button>
+                <button class="sidebar-link" data-view="coupons" data-bs-dismiss="offcanvas">
+                    <i class="fas fa-ticket-alt"></i><span>أكواد الخصم والفرق</span>
+                </button>
+                <button class="sidebar-link" data-view="settings" data-bs-dismiss="offcanvas">
+                    <i class="fas fa-sliders"></i><span>الإعدادات والربط</span>
+                </button>
+            </div>
+            <div class="d-grid gap-2 mt-3">
+                <button type="button" class="btn btn-outline-warning rounded-pill d-none" id="btnMobileLockDashboard" data-bs-dismiss="offcanvas" onclick="lockDashboard()">
+                    <i class="fas fa-lock me-1"></i> قفل اللوحة
+                </button>
+                <a href="index.html" target="_blank" class="btn btn-outline-light rounded-pill">
+                    <i class="fas fa-external-link-alt me-1"></i> فتح واجهة المتجر
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light border d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h5 class="mb-0 fw-bold" id="pageTitle">نظرة عامة</h5>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <div class="status-pill loading" id="connectionStatusPill">
+                    <span class="status-dot"></span>
+                    <span id="connectionStatusText">جاري الاتصال...</span>
+                </div>
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold" id="btnRefreshAll">
+                    <i class="fas fa-sync-alt me-1"></i> مزامنة البيانات
+                </button>
+                <button class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold d-none" id="btnTopbarLockDashboard" onclick="lockDashboard()" title="قفل اللوحة ومسح الجلسة">
+                    <i class="fas fa-lock me-1"></i> قفل
+                </button>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            <!-- 1. OVERVIEW VIEW -->
+            <section id="view-overview" class="admin-view">
+                <div class="row g-3 mb-4" id="overviewKpis"></div>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="admin-card p-3 p-md-4 h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0"><i class="fas fa-exclamation-triangle text-warning me-2"></i> تنبيهات المخزون (نفذ أو منخفض ≤ 5)</h6>
+                                <button class="btn btn-sm btn-outline-primary rounded-pill" onclick="switchView('products')">عرض الكل</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover admin-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>المنتج</th>
+                                            <th>التصنيف</th>
+                                            <th>المخزون</th>
+                                            <th>إجراء</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="lowStockTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="admin-card p-3 p-md-4 h-100">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-bolt text-primary me-2"></i> إجراءات سريعة</h6>
+                            <div class="d-grid gap-2 mb-4">
+                                <button class="btn btn-primary rounded-3 py-2 fw-bold text-start" onclick="openProductForm()">
+                                    <i class="fas fa-plus-circle me-2"></i> إضافة منتج جديد
+                                </button>
+                                <button class="btn btn-outline-primary rounded-3 py-2 fw-bold text-start" onclick="openCategoryForm()">
+                                    <i class="fas fa-folder-plus me-2"></i> إضافة تصنيف أو صورة قسم
+                                </button>
+                                <button class="btn btn-outline-success rounded-3 py-2 fw-bold text-start" onclick="openKitBuilder()">
+                                    <i class="fas fa-box-open me-2"></i> بناء حقيبة تعليمية جديدة
+                                </button>
+                            </div>
+                            <h6 class="fw-bold mb-2">توزيع المنتجات حسب التصنيف الرئيسي</h6>
+                            <div id="mainCategoryBreakdown" class="small"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. PRODUCTS VIEW -->
+            <section id="view-products" class="admin-view d-none">
+                <div class="admin-card p-3 p-md-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">إدارة المنتجات (Products)</h5>
+                            <small class="text-muted">مطابقة كاملة لأعمدة Google Sheets الـ 14 مع تعديل سريع وحفظ مباشر</small>
+                        </div>
+                        <button class="btn btn-primary rounded-pill px-4 fw-bold" onclick="openProductForm()">
+                            <i class="fas fa-plus me-2"></i> منتج جديد
+                        </button>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                                <input type="text" id="prodSearchInput" class="form-control" placeholder="ابحث بالاسم، المعرف id، الوصف...">
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <select id="prodFilterMain" class="form-select">
+                                <option value="">كل التصنيفات الرئيسية</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <select id="prodFilterSub" class="form-select">
+                                <option value="">كل التصنيفات الفرعية</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <select id="prodFilterSpec" class="form-select">
+                                <option value="">كل التصنيفات المخصصة</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select id="prodFilterStock" class="form-select">
+                                <option value="">كل حالات المخزون</option>
+                                <option value="in">متوفر (&gt; 5)</option>
+                                <option value="low">مخزون منخفض (1-5)</option>
+                                <option value="out">نفدت الكمية (0)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover admin-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>الصورة</th>
+                                    <th>المعرف (id)</th>
+                                    <th>الاسم والوحدة</th>
+                                    <th>التصنيفات (رئيسي / فرعي / مخصص)</th>
+                                    <th>السعر</th>
+                                    <th>المخزون</th>
+                                    <th>الشارة والتقييم</th>
+                                    <th class="text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="p-3 border-top bg-light d-flex justify-content-between align-items-center small text-muted">
+                        <span id="productsFilterSummary">0 منتج</span>
+                        <span>يمكنك تعديل المخزون مباشرة بالأزرار + / -</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. CATEGORIES VIEW -->
+            <section id="view-categories" class="admin-view d-none">
+                <div class="admin-card p-3 p-md-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">إدارة التصنيفات والصور المخصصة</h5>
+                            <small class="text-muted">إدارة التصنيف الرئيسي (mainCategory)، الفرعي (subCategory)، والمخصص (Specificcategory) مع صورها</small>
+                        </div>
+                        <button class="btn btn-primary rounded-pill px-4 fw-bold" onclick="openCategoryForm()">
+                            <i class="fas fa-plus me-2"></i> تصنيف جديد
+                        </button>
+                    </div>
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-5">
+                            <input type="text" id="catSearchInput" class="form-control" placeholder="ابحث عن تصنيف...">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="btn-group flex-wrap" role="group" id="catViewModeGroup">
+                                <button type="button" class="btn btn-outline-primary active" data-cat-mode="tree">العرض الهرمي</button>
+                                <button type="button" class="btn btn-outline-primary" data-cat-mode="mainCategory">الرئيسية</button>
+                                <button type="button" class="btn btn-outline-primary" data-cat-mode="subCategory">الفرعية</button>
+                                <button type="button" class="btn btn-outline-primary" data-cat-mode="Specificcategory">المخصصة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="categoriesContainer"></div>
+            </section>
+
+            <!-- 4. EDUCATIONAL KITS VIEW -->
+            <section id="view-kits" class="admin-view d-none">
+                <div class="admin-card p-3 p-md-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">الحقائب التعليمية (Educational Kits / Bundles)</h5>
+                            <small class="text-muted">تجميع المنتجات في حقائب بأسعار مخصصة وحساب التوفير تلقائياً</small>
+                        </div>
+                        <button class="btn btn-success rounded-pill px-4 fw-bold" onclick="openKitBuilder()">
+                            <i class="fas fa-plus me-2"></i> إنشاء حقيبة جديدة
+                        </button>
+                    </div>
+                    <input type="text" id="kitSearchInput" class="form-control" placeholder="ابحث عن حقيبة بالاسم، المعرف، أو المستوى التعليمي...">
+                </div>
+
+                <div class="row g-4" id="kitsGridContainer"></div>
+            </section>
+
+            <!-- 5. ARCHIVED ORDERS VIEW -->
+            <section id="view-orders" class="admin-view d-none">
+                <div class="admin-card p-3 p-md-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">الطلبات المؤرشفة (Orders)</h5>
+                            <small class="text-muted">سجل الطلبات المرسلة من السلة مع حالة التجهيز وخصم المخزون التلقائي</small>
+                        </div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                                <input type="text" id="orderSearchInput" class="form-control" placeholder="ابحث برقم الطلب، اسم العميل، الجوال، العنوان، أو المنتجات...">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <select id="orderFilterStatus" class="form-select">
+                                <option value="">كل حالات الطلبات</option>
+                                <option value="جديد">جديد</option>
+                                <option value="قيد التجهيز">قيد التجهيز</option>
+                                <option value="تم الشحن">تم الشحن</option>
+                                <option value="مكتمل">مكتمل</option>
+                                <option value="ملغي">ملغي</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover admin-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب والتاريخ</th>
+                                    <th>العميل</th>
+                                    <th>العنوان</th>
+                                    <th>المشتريات</th>
+                                    <th>الإجمالي</th>
+                                    <th>الحالة</th>
+                                    <th class="text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="p-3 border-top bg-light d-flex justify-content-between align-items-center small text-muted">
+                        <span id="ordersFilterSummary">0 طلب</span>
+                        <span>تُؤرشف الطلبات تلقائياً في ورقة Orders عند إرسال العميل من السلة</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. COUPONS & PARTNER TEAMS VIEW -->
+            <section id="view-coupons" class="admin-view d-none">
+                <div class="admin-card p-3 p-md-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h5 class="fw-bold mb-1">أكواد الخصم والفرق الطلابية (Coupons)</h5>
+                        <small class="text-muted">أنشئ أكواد خصم للفرق الطلابية وتابع طلباتهم ونقاطهم — رابط بوابة الفرق: <code>partner.html</code></small>
+                    </div>
+                    <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold" onclick="openCouponForm()">
+                        <i class="fas fa-plus me-2"></i> إضافة كود خصم
+                    </button>
+                </div>
+
+                <div class="admin-card overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover admin-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>الكود</th>
+                                    <th>اسم الفريق</th>
+                                    <th>الخصم</th>
+                                    <th>النقاط / طلب</th>
+                                    <th>الإحصائيات</th>
+                                    <th>الحالة</th>
+                                    <th class="text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="couponsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. SETTINGS & APPS SCRIPT VIEW -->
+            <section id="view-settings" class="admin-view d-none">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="admin-card p-4">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-plug text-primary me-2"></i> إعدادات الاتصال بـ Google Apps Script</h5>
+                            <form id="settingsForm">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">رابط Web App API</label>
+                                    <input type="url" id="settingApiUrl" class="form-control" dir="ltr" required placeholder="https://script.google.com/macros/s/.../exec">
+                                    <div class="form-text">يتم افتراضياً استخدام الرابط المسجل في ملف config.js.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">رمز الحماية (Admin PIN) - اختياري</label>
+                                    <input type="password" id="settingAdminPin" class="form-control" dir="ltr" placeholder="اتركه فارغاً إذا لم تفعل ADMIN_PIN في السكربت">
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">
+                                        <i class="fas fa-save me-1"></i> حفظ ومزامنة
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" id="btnTestConnection">
+                                        <i class="fas fa-vial me-1"></i> اختبار الاتصال
+                                    </button>
+                                    <button type="button" class="btn btn-outline-dark rounded-pill px-3" id="btnResetApiUrl">
+                                        الرابط الافتراضي
+                                    </button>
+                                </div>
+                            </form>
+
+                            <hr class="my-4">
+                            <h6 class="fw-bold mb-2">حالة قاعدة البيانات الحالية</h6>
+                            <div id="settingsDiagnostics" class="small text-muted">لم يتم الفحص بعد.</div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="admin-card p-4">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                <h5 class="fw-bold mb-0"><i class="fas fa-code text-success me-2"></i> كود Google Apps Script (Code.gs)</h5>
+                                <button type="button" class="btn btn-success btn-sm rounded-pill px-3 fw-bold" id="btnCopyAppsScript">
+                                    <i class="fas fa-copy me-1"></i> نسخ الكود كاملاً
+                                </button>
+                            </div>
+                            <ol class="small text-muted mb-3">
+                                <li>افتح ملف Google Sheets ثم انتقل إلى <strong>Extensions &gt; Apps Script</strong>.</li>
+                                <li>الصق كود الملف <code>google-apps-script/Code.gs</code> بالكامل واحفظه (وإذا كان لديك <code>appsscript.json</code> مفعّل فحدّثه بمحتوى <code>google-apps-script/appsscript.json</code>).</li>
+                                <li><strong>مهم لرفع الصور:</strong> اختر الدالة <code>authorizePermissions</code> من الأعلى واضغط <strong>Run</strong>، ثم وافق على أذونات Sheets و Google Drive.</li>
+                                <li>من <strong>Deploy &gt; New deployment &gt; Web app</strong> (أو <strong>Manage deployments &gt; Edit &gt; New version</strong> عند التحديث) اختر Execute as: <strong>Me</strong> و Who has access: <strong>Anyone</strong>.</li>
+                                <li>انسخ رابط النشر والصقه في الحقل المجاور. (لرفع الصور، سيُنشئ السكربت مجلداً تلقائياً في Google Drive باسم <code>PowerTech_Store_Images</code>).</li>
+                            </ol>
+                            <div class="code-viewer" id="appsScriptCodePreview">جاري تحميل معاينة الكود...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- ================= MODALS ================= -->
+
+<!-- 1. Product Create/Edit Modal -->
+<div class="modal fade" id="productEditorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <form id="productEditorForm" class="modal-content rounded-4 border-0">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold" id="productModalTitle">إضافة منتج جديد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                    <input type="hidden" id="prodOriginalId">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">المعرف (id) <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="text" id="prodId" class="form-control" required>
+                                <button type="button" class="btn btn-outline-secondary" id="btnSuggestProdId" title="اقتراح معرف تلقائي">
+                                    <i class="fas fa-wand-magic-sparkles"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">اسم المنتج (name) <span class="text-danger">*</span></label>
+                            <input type="text" id="prodName" class="form-control" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">الوحدة (unit)</label>
+                            <input type="text" id="prodUnit" class="form-control" list="unitSuggestionsList" placeholder="قطعة، متر، علبة...">
+                            <datalist id="unitSuggestionsList">
+                                <option value="قطعة">
+                                <option value="حقيبة">
+                                <option value="متر">
+                                <option value="عبوة">
+                                <option value="طقم">
+                                <option value="piece">
+                                <option value="kit">
+                                <option value="meter">
+                                <option value="pack">
+                            </datalist>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">التصنيف الرئيسي (mainCategory)</label>
+                            <input type="text" id="prodMainCat" class="form-control" list="mainCatDatalist" placeholder="اختر أو اكتب تصنيفاً رئيسياً">
+                            <datalist id="mainCatDatalist"></datalist>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">التصنيف الفرعي (subCategory)</label>
+                            <input type="text" id="prodSubCat" class="form-control" list="subCatDatalist" placeholder="اختر أو اكتب تصنيفاً فرعياً">
+                            <datalist id="subCatDatalist"></datalist>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">التصنيف المخصص (Specificcategory)</label>
+                            <input type="text" id="prodSpecCat" class="form-control" list="specCatDatalist" placeholder="اختر أو اكتب تصنيفاً مخصصاً">
+                            <datalist id="specCatDatalist"></datalist>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold">السعر الحالي (price) <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" min="0" id="prodPrice" class="form-control" required>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <label class="form-label fw-bold">السعر القديم (oldPrice)</label>
+                            <input type="number" step="0.01" min="0" id="prodOldPrice" class="form-control" placeholder="اختياري">
+                        </div>
+                        <div class="col-md-2 col-4">
+                            <label class="form-label fw-bold">المخزون (stock)</label>
+                            <input type="number" min="0" id="prodStock" class="form-control" value="0">
+                        </div>
+                        <div class="col-md-2 col-4">
+                            <label class="form-label fw-bold">التقييم (rating)</label>
+                            <input type="number" step="0.1" min="0" max="5" id="prodRating" class="form-control" placeholder="4.8">
+                        </div>
+                        <div class="col-md-2 col-4">
+                            <label class="form-label fw-bold">الشارة (badge)</label>
+                            <input type="text" id="prodBadge" class="form-control" placeholder="خصم 15% / جديد">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">صورة المنتج (image)</label>
+                            <div id="productImagePicker"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">الوصف (description)</label>
+                            <textarea id="prodDescription" class="form-control" rows="2" placeholder="وصف واضح ومفيد للمنتج..."></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                <label class="form-label fw-bold mb-0">المواصفات التقنية (Technical_Table)</label>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" id="btnAddTechRow">
+                                        <i class="fas fa-plus me-1"></i> إضافة صف مواصفة
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" id="btnToggleTechRaw">
+                                        تبديل للوضع النصي
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="techRowsContainer" class="p-3 bg-light border rounded-3"></div>
+                            <div id="techRawContainer" class="d-none">
+                                <textarea id="prodTechnicalRaw" class="form-control font-monospace" rows="3" dir="auto" placeholder="الجهد: 5V | التيار: 2A | المنفذ: Type-C"></textarea>
+                                <div class="form-text">الصيغة المتوافقة مع المتجر: <code>الخاصية: القيمة | الخاصية 2: القيمة 2</code></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold" id="btnSaveProduct">
+                        <i class="fas fa-save me-1"></i> حفظ المنتج
+                    </button>
+                </div>
+        </form>
+    </div>
+</div>
+
+<!-- 2. Category Create/Edit Modal -->
+<div class="modal fade" id="categoryEditorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form id="categoryEditorForm" class="modal-content rounded-4 border-0">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold" id="categoryModalTitle">إدارة التصنيف</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                    <input type="hidden" id="catMode" value="create">
+                    <input type="hidden" id="catOldKey">
+                    <input type="hidden" id="catOldName">
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">مستوى التصنيف</label>
+                            <select id="catLevel" class="form-select" required>
+                                <option value="mainCategory">تصنيف رئيسي (mainCategory)</option>
+                                <option value="subCategory">تصنيف فرعي (subCategory)</option>
+                                <option value="Specificcategory">تصنيف مخصص (Specificcategory)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4" id="catParentMainWrap">
+                            <label class="form-label fw-bold">التصنيف الرئيسي الأب</label>
+                            <input type="text" id="catParentMain" class="form-control" list="mainCatDatalist" placeholder="مثال: Electronics">
+                        </div>
+                        <div class="col-md-4" id="catParentSubWrap">
+                            <label class="form-label fw-bold">التصنيف الفرعي الأب</label>
+                            <input type="text" id="catParentSub" class="form-control" list="subCatDatalist" placeholder="مثال: Resistors">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">اسم التصنيف <span class="text-danger">*</span></label>
+                            <input type="text" id="catName" class="form-control" required placeholder="مثال: Resistors أو المقاومات">
+                        </div>
+
+                        <div class="col-12 d-none" id="catRenameOptionWrap">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="catSyncProductsRename" checked>
+                                <label class="form-check-label fw-bold" for="catSyncProductsRename">
+                                    تحديث اسم هذا التصنيف تلقائياً في جميع المنتجات المرتبطة به في Google Sheets
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">صورة التصنيف المخصصة</label>
+                            <div id="categoryImagePicker"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold" id="btnSaveCategory">
+                        <i class="fas fa-save me-1"></i> حفظ التصنيف
+                    </button>
+                </div>
+        </form>
+    </div>
+</div>
+
+<!-- 3. Educational Kit Builder Modal -->
+<div class="modal fade" id="kitBuilderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <form id="kitBuilderForm" class="modal-content rounded-4 border-0">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold" id="kitModalTitle">بناء حقيبة تعليمية</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                    <input type="hidden" id="kitOriginalId">
+                    <div class="row g-4">
+                        <!-- Kit Metadata -->
+                        <div class="col-lg-5">
+                            <h6 class="fw-bold border-bottom pb-2 mb-3">1. بيانات الحقيبة الأساسية</h6>
+                            <div class="row g-2">
+                                <div class="col-md-5">
+                                    <label class="form-label small fw-bold">معرف الحقيبة (kitId) <span class="text-danger">*</span></label>
+                                    <input type="text" id="kitId" class="form-control" required placeholder="KIT-001">
+                                </div>
+                                <div class="col-md-7">
+                                    <label class="form-label small fw-bold">المستوى / المساق</label>
+                                    <input type="text" id="kitCourseLevel" class="form-control" placeholder="مبتدئ / جامعي / IoT">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold">اسم الحقيبة <span class="text-danger">*</span></label>
+                                    <input type="text" id="kitName" class="form-control" required placeholder="حقيبة أساسيات الأردوينو">
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small fw-bold">سعر الحقيبة <span class="text-danger">*</span></label>
+                                    <input type="number" step="0.01" min="0" id="kitPrice" class="form-control" required>
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small fw-bold">سعر سابق</label>
+                                    <input type="number" step="0.01" min="0" id="kitOldPrice" class="form-control">
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small fw-bold">المخزون</label>
+                                    <input type="number" min="0" id="kitStock" class="form-control" value="10">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold">الوصف</label>
+                                    <textarea id="kitDescription" class="form-control" rows="2"></textarea>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <label class="form-label small fw-bold">الصورة الرئيسية للحقيبة</label>
+                                    <div id="kitImagePicker"></div>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <label class="form-label small fw-bold">صور المعرض الإضافية (اختياري)</label>
+                                    <textarea id="kitGalleryImages" class="form-control form-control-sm" rows="2" dir="ltr" placeholder="https://.../img2.png, https://.../img3.png"></textarea>
+                                    <div class="form-text">أدخل روابط الصور الإضافية مفصولة بفاصلة أو سطر جديد لعرضها في معرض الحقيبة.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kit Products Selector & Quantities -->
+                        <div class="col-lg-7">
+                            <h6 class="fw-bold border-bottom pb-2 mb-3">2. اختيار مكونات الحقيبة والكميات</h6>
+                            <div class="row g-2 mb-2">
+                                <div class="col-sm-7">
+                                    <input type="text" id="kitProductSearch" class="form-control form-control-sm" placeholder="ابحث لإضافة قطعة من المخزون...">
+                                </div>
+                                <div class="col-sm-5">
+                                    <select id="kitProductCatFilter" class="form-select form-select-sm">
+                                        <option value="">كل الأقسام</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="kit-product-selector-list mb-3" id="kitAvailableProductsList"></div>
+
+                            <div class="admin-card p-3 bg-light">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold small"><i class="fas fa-list-check text-success me-1"></i> القطع المختارة داخل الحقيبة</span>
+                                    <span class="badge bg-primary rounded-pill" id="kitSelectedCountBadge">0 قطعة</span>
+                                </div>
+                                <div class="kit-selected-list mb-2" id="kitSelectedItemsList"></div>
+                                <div class="border-top pt-2 d-flex justify-content-between flex-wrap gap-2 small">
+                                    <span>مجموع أسعار القطع مفردة: <strong id="kitIndividualSum">0.00</strong></span>
+                                    <span>سعر الحقيبة: <strong id="kitBundlePriceDisplay" class="text-primary">0.00</strong></span>
+                                    <span id="kitSavingsDisplay" class="fw-bold text-success"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold" id="btnSaveKit">
+                        <i class="fas fa-plus me-1"></i> إضافة الحقيبة التعليمية
+                    </button>
+                </div>
+        </form>
+    </div>
+</div>
+
+<!-- 4. Delete Confirmation Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold text-danger"><i class="fas fa-trash-alt me-2"></i> تأكيد الحذف</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body pt-0" id="confirmDeleteMessage">هل أنت متأكد من الحذف؟</div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">تراجع</button>
+                <button type="button" class="btn btn-danger rounded-pill px-4 fw-bold" id="btnConfirmDeleteAction">نعم، احذف</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. Order Details Modal -->
+<div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form id="orderDetailsForm" class="modal-content rounded-4 border-0">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold" id="orderModalTitle">تفاصيل الطلب</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <input type="hidden" id="orderModalId">
+                <div class="p-3 bg-light rounded-3 border mb-3 small" id="orderDetailCustomer"></div>
+                <div class="table-responsive mb-3">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>المنتج / الحقيبة</th>
+                                <th class="text-center">الكمية</th>
+                                <th class="text-center">سعر الوحدة</th>
+                                <th class="text-end">الإجمالي</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderDetailItemsBody"></tbody>
+                        <tfoot>
+                            <tr class="table-light d-none" id="orderDetailDiscountRow">
+                                <td colspan="3" class="fw-bold text-success">الخصم (<span id="orderDetailCouponBadge"></span>)</td>
+                                <td class="text-end fw-bold text-success" id="orderDetailDiscountAmt">0.00</td>
+                            </tr>
+                            <tr class="table-light">
+                                <td colspan="3" class="fw-bold">الإجمالي النهائي</td>
+                                <td class="text-end fw-bold text-primary" id="orderDetailTotal">0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold small">حالة الطلب</label>
+                        <select id="orderDetailStatusSelect" class="form-select">
+                            <option value="جديد">جديد</option>
+                            <option value="قيد التجهيز">قيد التجهيز</option>
+                            <option value="تم الشحن">تم الشحن</option>
+                            <option value="مكتمل">مكتمل</option>
+                            <option value="ملغي">ملغي</option>
+                        </select>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label fw-bold small">ملاحظات الإدارة</label>
+                        <input type="text" id="orderDetailNotes" class="form-control" placeholder="ملاحظة داخلية حول الشحن أو التواصل...">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light d-flex justify-content-between flex-wrap gap-2">
+                <div class="d-flex gap-2">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill px-3" id="btnOrderWhatsAppCustomer">
+                        <i class="fab fa-whatsapp me-1"></i> مراسلة العميل
+                    </a>
+                    <button type="button" class="btn btn-outline-dark rounded-pill px-3" onclick="printOrderInvoice()">
+                        <i class="fas fa-print me-1"></i> طباعة فاتورة
+                    </button>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">إغلاق</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold" id="btnSaveOrderDetails">
+                        <i class="fas fa-save me-1"></i> حفظ التعديلات
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 6. Coupon Create/Edit Modal -->
+<div class="modal fade" id="couponEditorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <form id="couponEditorForm" class="modal-content rounded-4 border-0">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold" id="couponModalTitle">إضافة كود خصم</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <input type="hidden" id="couponOriginalCode">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small">كود الخصم <span class="text-danger">*</span></label>
+                        <input type="text" id="couponCode" class="form-control text-uppercase" dir="ltr" required placeholder="TEAM2026">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small">رمز دخول الفريق (PIN) <span class="text-danger">*</span></label>
+                        <input type="text" id="couponTeamPin" class="form-control" dir="ltr" required placeholder="1234">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold small">اسم الفريق / الجهة <span class="text-danger">*</span></label>
+                        <input type="text" id="couponTeamName" class="form-control" required placeholder="فريق الروبوتيكس - جامعة...">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small">نسبة الخصم (%)</label>
+                        <input type="number" min="0" max="100" step="0.5" id="couponDiscountPct" class="form-control" value="10" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold small">النقاط لكل طلب</label>
+                        <input type="number" min="0" id="couponPointsPerOrder" class="form-control" value="10" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold small">النقاط لكل 1 ₪</label>
+                        <input type="number" min="0" step="0.1" id="couponPointsPerCurrency" class="form-control" value="10" placeholder="مثال: 10">
+                        <div class="form-text small">مثال: 10 = كل 10 نقاط تساوي 1 ₪</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold small">الحد الأقصى للاستخدام</label>
+                        <input type="number" min="0" id="couponMaxUses" class="form-control" value="0" placeholder="0 = غير محدود">
+                        <div class="form-text small">0 يعني استخدام غير محدود</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold small">نطاق تطبيق الكود (اختر المنتجات أو اتركه فارغاً لكل المتجر)</label>
+                        <input type="text" id="couponProductSearch" class="form-control form-control-sm mb-2" placeholder="🔍 ابحث باسم المنتج أو المعرف لتحديده..." oninput="filterCouponProductPicker()">
+                        <div id="couponProductChecklist" class="border rounded p-2 mb-2 bg-light" style="max-height: 160px; overflow-y: auto;"></div>
+                        <input type="text" id="couponApplicableProducts" class="form-control form-control-sm" dir="ltr" placeholder="المعرفات المحددة (تُملأ تلقائياً أو يدوياً): 1, 5, KIT-001">
+                        <div class="form-text small">اترك الحقل فارغاً ليشمل كل المتجر، أو حدد المنتجات المستهدفة من القائمة أعلاه.</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="couponActive" checked>
+                            <label class="form-check-label fw-bold" for="couponActive">تفعيل كود الخصم</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">إلغاء</button>
+                <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold" id="btnSaveCoupon">
+                    <i class="fas fa-save me-1"></i> حفظ الكود
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="admin-toast-container" id="adminToastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/admin-api.js"></script>
+<script src="assets/js/admin-shared.js"></script>
+<script src="assets/js/admin-products.js"></script>
+<script src="assets/js/admin-categories.js"></script>
+<script src="assets/js/admin-kits.js"></script>
+<script src="assets/js/admin-orders.js"></script>
+<script src="assets/js/admin-coupons.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

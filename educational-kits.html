@@ -1,190 +1,335 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر Power Tech</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
+    <title>الحقائب التعليمية | متجر Power Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/assets.css">
     <link rel="stylesheet" href="assets/css/cards.css">
+    <link rel="stylesheet" href="assets/css/kits.css">
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg">
+<body class="pt-home-body">
+
+<!-- شريط التنقل الزجاجي المتجاوب -->
+<nav class="navbar navbar-expand-lg pt-navbar sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="index.html">
-            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech Logo">
-            Power Tech
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech Logo" class="pt-brand-logo">
+            <span class="pt-brand-name">Power Tech</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+            <a href="cart.html" class="pt-nav-cart-btn d-none d-sm-inline-flex" aria-label="سلة المشتريات">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="d-none d-md-inline">السلة</span>
+            </a>
+            <button class="navbar-toggler pt-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="فتح القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 pt-nav-list">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="index.html">الصفحة الرئيسية</a>
+                    <a class="nav-link" href="index.html">الرئيسية</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">الإلكترونيات</a>
-                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="electronic-parts.html">جميع القطع الإلكترونية</a></li>
+                    <ul class="dropdown-menu pt-dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="index.html#modern-categories-target"><i class="fas fa-th-large me-2 text-primary"></i>جميع القطع الإلكترونية</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="resistors.html">المقاومات</a></li>
-                        <li><a class="dropdown-item" href="relays.html">الريليهات</a></li>
+                        <li><a class="dropdown-item" href="index.html?category=Resistors#modern-categories-target">المقاومات</a></li>
+                        <li><a class="dropdown-item" href="index.html?category=Relays#modern-categories-target">الريليهات</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="#">المعدات والأدوات</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">الحقائب التعليمية</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">خدمات PCB</a></li>
+                <li class="nav-item"><a class="nav-link" href="tools.html">المعدات والأدوات</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="educational-kits.html">الحقائب التعليمية</a></li>
+                <li class="nav-item"><a class="nav-link" href="pcb.html">خدمات PCB</a></li>
+                <li class="nav-item"><a class="nav-link" href="track-order.html">تتبع طلبي</a></li>
             </ul>
         </div>
     </div>
 </nav>
-<section class="hero-section">
-    <div class="container">
-        <h1>انطلق في رحلتك التعليمية</h1>
-        <p>حقائب تعليمية شاملة لتبدأ مشاريعك في عالم الإلكترونيات والبرمجة.</p>
-        <div class="d-flex justify-content-center mt-4 flex-wrap">
-            <a href="#kits-section" class="btn btn-light mt-2">
-                <i class="fas fa-boxes me-2"></i> استعرض الحقائب
-            </a>
-            <a href="https://wa.me/970567900922" target="_blank" class="btn btn-light mt-2">
-                <i class="fab fa-whatsapp me-2"></i> طلب حقيبة مخصصة
-            </a>
-        </div>
-    </div>
-</section>
-<section id="kits-section" class="py-5">
-    <div class="container">
-        <h2 class="section-title">حقائب المبتدئين والأساسيات</h2>
-        <div class="row g-4 mb-5" id="starter-kits-list">
-            
-            <div class="col-lg-4 col-md-6">
-                <div class="kit-card" data-product='{
-                    "الإسم": "حقيبة أساسيات الأردوينو",
-                    "الكود": "KIT-ARD-001",
-                    "السعر": "65.00",
-                    "الكمية": "100",
-                    "رابط الصورة": "https://i.postimg.cc/T34X1pB2/arduino-kit.png"
-                }'>
-                    <img src="https://i.postimg.cc/T34X1pB2/arduino-kit.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/150/007bff/FFFFFF?text=Arduino+Kit';" alt="حقيبة أساسيات الأردوينو">
-                    <div class="kit-card-body">
-                        <h5>حقيبة أساسيات الأردوينو</h5>
-                        <div class="price text-end">65.00 ₪</div>
-                        <p class="kit-description">حقيبة مثالية لبدء تعلم أساسيات البرمجة والإلكترونيات باستخدام لوحة الأردوينو نانو.</p>
-                        <ul class="kit-features-list">
-                            <li><i class="fas fa-check-circle"></i> **المتحكم:** Arduino Nano (Clone)</li>
-                            <li><i class="fas fa-check-circle"></i> لوح تجارب صغير (Breadboard)</li>
-                            <li><i class="fas fa-check-circle"></i> 3x لدات (LEDs) + 5x مقاومات متنوعة</li>
-                            <li><i class="fas fa-check-circle"></i> 1x مقاومة متغيرة (Potentiometer)</li>
-                            <li><i class="fas fa-check-circle"></i> 1x زر ضغط (Push Button)</li>
-                            <li><i class="fas fa-check-circle"></i> أسلاك توصيل (يمكن تدبيرها منزلياً)</li>
-                        </ul>
-                        <button class="btn btn-primary w-100 btn-add-to-cart" onclick="addToCart(this)">
-                            <i class="fas fa-cart-plus me-2"></i> أضف إلى السلة
-                        </button>
-                    </div>
+
+<!-- القسم الترحيبي الفخم للحقائب التعليمية -->
+<header class="hero-section pt-hero pt-kits-hero">
+    <div class="pt-hero-grid-bg" aria-hidden="true"></div>
+    <div class="pt-hero-glow pt-hero-glow-1" aria-hidden="true"></div>
+    <div class="pt-hero-glow pt-hero-glow-2" aria-hidden="true"></div>
+
+    <div class="container position-relative z-2">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7 text-center text-lg-start">
+                <div class="pt-hero-badge mb-3">
+                    <span class="pt-pulse-dot"></span>
+                    <span>مسارات التعلم العملي والمشاريع الجامعية</span>
+                </div>
+                <h1 class="pt-hero-title mb-3">
+                    انطلق في رحلتك <span class="pt-gradient-text">التعليمية والهندسية</span>
+                </h1>
+                <p class="pt-hero-subtitle mb-4">
+                    حقائب تعليمية متكاملة مصممة للطلبة والهواة، مع إمكانية استعراض جميع القطع وتخصيص مكوناتها وإضافة أو حذف أي قطعة بكل مرونة.
+                </p>
+                <div class="d-flex justify-content-center justify-content-lg-start flex-wrap gap-3">
+                    <a href="#kits-catalog" class="btn btn-primary pt-btn-primary">
+                        <i class="fas fa-boxes-stacked me-2"></i> استعرض الحقائب
+                    </a>
+                    <button type="button" class="btn btn-secondary pt-btn-glass" onclick="openWhatsApp('مرحباً! أرغب في الاستفسار عن حقيبة تعليمية مخصصة.')">
+                        <i class="fab fa-whatsapp me-2"></i> اطلب حقيبة مخصصة
+                    </button>
                 </div>
             </div>
 
-            <div class="col-lg-4 col-md-6">
-                <div class="kit-card" data-product='{
-                    "الإسم": "حقيبة أساسيات الحساسات",
-                    "الكود": "KIT-SENS-002",
-                    "السعر": "90.00",
-                    "الكمية": "50",
-                    "رابط الصورة": "https://i.postimg.cc/k4G1wJj3/sensor-kit.png"
-                }'>
-                    <img src="https://i.postimg.cc/k4G1wJj3/sensor-kit.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/150/007bff/FFFFFF?text=Sensor+Kit';" alt="حقيبة أساسيات الحساسات">
-                    <div class="kit-card-body">
-                        <h5>حقيبة أساسيات الحساسات</h5>
-                        <div class="price text-end">90.00 ₪</div>
-                        <p class="kit-description">تعلم كيفية استخدام الحساسات المختلفة لقراءة البيئة المحيطة والتحكم بالإلكترونيات.</p>
-                        <ul class="kit-features-list">
-                            <li><i class="fas fa-check-circle"></i> حساس حرارة ورطوبة (DHT11)</li>
-                            <li><i class="fas fa-check-circle"></i> حساس مسافة بالموجات فوق الصوتية (HC-SR04)</li>
-                            <li><i class="fas fa-check-circle"></i> حساس إضاءة (LDR)</li>
-                            <li><i class="fas fa-check-circle"></i> شاشة عرض LCD صغيرة</li>
-                            <li><i class="fas fa-check-circle"></i> مكونات داعمة وأسلاك</li>
-                        </ul>
-                        <button class="btn btn-primary w-100 btn-add-to-cart" onclick="addToCart(this)">
-                            <i class="fas fa-cart-plus me-2"></i> أضف إلى السلة
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-lg-4 col-md-6">
-                <div class="kit-card" data-product='{
-                    "الإسم": "حقيبة الروبوت البسيط",
-                    "الكود": "KIT-ROB-003",
-                    "السعر": "150.00",
-                    "الكمية": "30",
-                    "رابط الصورة": "https://i.postimg.cc/sX2K9QxZ/robot-kit.png"
-                }'>
-                    <img src="https://i.postimg.cc/sX2K9QxZ/robot-kit.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/150/007bff/FFFFFF?text=Robot+Kit';" alt="حقيبة الروبوت البسيط">
-                    <div class="kit-card-body">
-                        <h5>حقيبة الروبوت البسيط</h5>
-                        <div class="price text-end">150.00 ₪</div>
-                        <p class="kit-description">تجميع وبرمجة روبوت صغير يتعقب الخطوط. مقدمة ممتعة في عالم الروبوتكس.</p>
-                        <ul class="kit-features-list">
-                            <li><i class="fas fa-check-circle"></i> شاسيه روبوت مع عجلات ومحركات</li>
-                            <li><i class="fas fa-check-circle"></i> درايفر محرك L298N</li>
-                            <li><i class="fas fa-check-circle"></i> حساسات تتبع الخط (Line Followers)</li>
-                            <li><i class="fas fa-check-circle"></i> لوحة تحكم صغيرة متوافقة مع Arduino</li>
-                            <li><i class="fas fa-check-circle"></i> دليل تجميع وبرمجة</li>
-                        </ul>
-                        <button class="btn btn-primary w-100 btn-add-to-cart" onclick="addToCart(this)">
-                            <i class="fas fa-cart-plus me-2"></i> أضف إلى السلة
-                        </button>
+            <div class="col-lg-5">
+                <div class="pt-hero-showcase">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="pt-stat-card">
+                                <div class="pt-stat-icon bg-primary-soft text-primary">
+                                    <i class="fas fa-sliders"></i>
+                                </div>
+                                <h3>تخصيص مرن</h3>
+                                <p>عدّل الكميات أو استبعد ما تملكه مسبقاً</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="pt-stat-card">
+                                <div class="pt-stat-icon bg-emerald-soft text-success">
+                                    <i class="fas fa-tags"></i>
+                                </div>
+                                <h3>توفير الباقة</h3>
+                                <p>سعر مخفّض عند طلب الحقيبة كاملة</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="pt-stat-card">
+                                <div class="pt-stat-icon bg-cyan-soft text-info">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h3>متوافقة للمساقات</h3>
+                                <p>مناسبة لمختبرات الجامعات والمدارس</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="pt-stat-card">
+                                <div class="pt-stat-icon bg-amber-soft text-warning">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>مكونات مفحوصة</h3>
+                                <p>جودة مضمونة وجاهزة للتشغيل فوراً</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        
-        <h2 class="section-title">حقائب المشاريع المتقدمة</h2>
-        <div class="row g-4" id="advanced-kits-list">
-            
-            <div class="col-lg-4 col-md-6">
-                <div class="kit-card" data-product='{
-                    "الإسم": "حقيبة إنترنت الأشياء (IoT)",
-                    "الكود": "KIT-IOT-004",
-                    "السعر": "220.00",
-                    "الكمية": "20",
-                    "رابط الصورة": "https://i.postimg.cc/J0vJ6v3k/iot-kit.png"
-                }'>
-                    <img src="https://i.postimg.cc/J0vJ6v3k/iot-kit.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/150/007bff/FFFFFF?text=IoT+Kit';" alt="حقيبة إنترنت الأشياء">
-                    <div class="kit-card-body">
-                        <h5>حقيبة إنترنت الأشياء (IoT)</h5>
-                        <div class="price text-end">220.00 ₪</div>
-                        <p class="kit-description">تعلم كيفية ربط الأجهزة بالإنترنت وبناء تطبيقاتك السحابية الخاصة للتحكم بها من أي مكان.</p>
-                        <ul class="kit-features-list">
-                            <li><i class="fas fa-check-circle"></i> متحكم **ESP32** مع Wifi و Bluetooth</li>
-                            <li><i class="fas fa-check-circle"></i> شاشة OLED صغيرة</li>
-                            <li><i class="fas fa-check-circle"></i> ريلاي للتحكم بأجهزة 220V</li>
-                            <li><i class="fas fa-check-circle"></i> حساس حرارة ورطوبة عالي الدقة</li>
-                        </ul>
-                        <button class="btn btn-primary w-100 btn-add-to-cart" onclick="addToCart(this)">
-                            <i class="fas fa-cart-plus me-2"></i> أضف إلى السلة
-                        </button>
+    </div>
+</header>
+
+<!-- كتالوج الحقائب التعليمية -->
+<section id="kits-catalog" class="pb-5">
+    <div class="container">
+        <div class="kits-toolbar">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-6 col-md-6">
+                    <div class="input-group pt-kits-search-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" id="kitSearchInput" class="form-control shadow-none" placeholder="ابحث عن حقيبة تعليمية أو قطعة بداخلها...">
                     </div>
                 </div>
+                <div class="col-lg-4 col-md-4 col-8">
+                    <select id="kitLevelFilter" class="form-select pt-kits-select">
+                        <option value="">كل المستويات والمساقات</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-2 col-4 text-end">
+                    <span class="pt-kits-count-pill" id="kitsCountBadge">
+                        جاري التحميل...
+                    </span>
+                </div>
             </div>
-            
+        </div>
+
+        <div class="row g-3 g-lg-4" id="kits-container"></div>
+    </div>
+</section>
+
+<!-- بانر تجهيز الورش والمشاريع -->
+<section class="container pt-cta-container">
+    <div class="cta-section pt-cta-banner">
+        <div class="row align-items-center g-4 text-center text-lg-start">
+            <div class="col-lg-8">
+                <span class="pt-cta-badge mb-2 d-inline-block"><i class="fas fa-university me-1"></i> للجامعات ومراكز التدريب</span>
+                <h2 class="fw-bold mb-2">هل لديك فكرة مشروع تعليمي أو ورشة عمل؟</h2>
+                <p class="mb-0 text-white-50">يمكننا تجهيز وتجميع الحقائب التعليمية بكميات خاصة للطلاب والجامعات ومراكز التدريب.</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+                <button type="button" class="btn btn-light" onclick="openWhatsApp('مرحباً! أرغب بتجهيز حقائب تعليمية لورشة عمل أو مشروع.')">
+                    <i class="fab fa-whatsapp me-2"></i> تواصل معنا
+                </button>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="cta-section">
+<!-- التذييل الفخم -->
+<footer class="main-footer pt-footer">
     <div class="container">
-        <h2>هل لديك فكرة مشروع تعليمي؟</h2>
-        <p>نحن على استعداد لتوفير جميع المكونات وتجميع الحقيبة التعليمية لتلبية احتياجاتك الخاصة أو لورش العمل.</p>
-        <button class="btn btn-light mt-4" onclick="openWhatsApp()">تواصل معنا</button>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech" class="pt-footer-logo">
+                    <h5 class="mb-0">Power Tech</h5>
+                </div>
+                <p class="pt-footer-about">متجر متخصص في توفير المكونات الإلكترونية الأصلية، المعدات، الحقائب التعليمية، وخدمات تصنيع اللوحات المطبوعة.</p>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <h5>روابط سريعة</h5>
+                <ul class="pt-footer-links">
+                    <li><a href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a href="index.html#modern-categories-target">المنتجات والأقسام</a></li>
+                    <li><a href="educational-kits.html">الحقائب التعليمية</a></li>
+                    <li><a href="tools.html">المعدات والأدوات</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <h5>خدماتنا</h5>
+                <ul class="pt-footer-links">
+                    <li><a href="pcb.html">خدمات PCB</a></li>
+                    <li><a href="track-order.html">تتبع طلبي</a></li>
+                    <li><a href="partner.html">بوابة الفرق الطلابية</a></li>
+                    <li><a href="cart.html">سلة المشتريات</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5>تابعنا</h5>
+                <div class="social-icons d-flex gap-2 mt-2">
+                    <a href="https://facebook.com/shop.powertech" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/shop.powertech" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/970567900922" target="_blank" rel="noopener noreferrer" onclick="openWhatsApp(); return false;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p class="mb-0">&copy; 2026 Power Tech. جميع الحقوق محفوظة.</p>
+        </div>
     </div>
-</section>
- <body> 
+</footer>
+
+<!-- Floating Cart & WhatsApp -->
+<a href="cart.html" class="floating-cart-btn" aria-label="سلة المشتريات">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-badge" id="floating-cart-badge">0</span>
+</a>
+
+<a href="https://wa.me/970567900922" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" aria-label="تواصل عبر واتساب" onclick="openWhatsApp(); return false;">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- نافذة تخصيص وتفاصيل الحقيبة التعليمية -->
+<div class="modal fade" id="kitCustomizerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content pt-kit-modal-content">
+            <div class="modal-header pt-kit-modal-header">
+                <div>
+                    <h5 class="modal-title fw-bold mb-1" id="customizerKitTitle">تخصيص الحقيبة التعليمية</h5>
+                    <small class="text-muted d-block" id="customizerKitSubtitle"></small>
+                </div>
+                <button type="button" class="btn-close pt-kit-modal-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+            </div>
+
+            <div class="modal-body p-3 p-md-4">
+                <div class="row g-4">
+                    <!-- عمود المعرض والصور -->
+                    <div class="col-lg-5">
+                        <div class="customizer-gallery-stage" id="customizerGalleryStage" title="اضغط للتكبير">
+                            <img id="customizerMainImg" src="" alt="">
+                            <button type="button" class="gallery-nav-arrow prev d-none" id="customizerPrevImg" aria-label="الصورة السابقة">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button type="button" class="gallery-nav-arrow next d-none" id="customizerNextImg" aria-label="الصورة التالية">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button type="button" class="kit-zoom-hint" id="btnOpenLightboxFromModal" title="تكبير الصورة">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                        <div class="kit-thumbs-strip mt-2" id="customizerThumbStrip"></div>
+                        <div class="pt-kit-desc-box mt-3">
+                            <p class="text-muted small mb-0" id="customizerKitDescription" style="line-height: 1.75;"></p>
+                        </div>
+                    </div>
+
+                    <!-- عمود المكونات التفاعلية والتسعير الذكي -->
+                    <div class="col-lg-7 d-flex flex-column">
+                        <div class="pricing-mode-banner bundle mb-3" id="customizerPricingBanner"></div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                            <h6 class="fw-bold mb-0 text-dark">
+                                <i class="fas fa-sliders text-primary me-1"></i> مكونات الحقيبة (يمكنك الإلغاء أو تعديل الكمية بحرية)
+                            </h6>
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-1" id="customizerItemsSummaryBadge">0 قطعة</span>
+                        </div>
+
+                        <div class="customizer-items-scroll flex-grow-1" id="customizerItemsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer pt-kit-modal-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div>
+                        <div class="small text-muted">الإجمالي النهائي للحقيبة</div>
+                        <div class="fs-4 fw-bold text-primary" id="customizerFooterTotal">0.00 ₪</div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap pt-kit-footer-actions">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3 d-none" id="btnResetKitFooter">
+                        <i class="fas fa-rotate-left me-1"></i> إعادة للافتراضي
+                    </button>
+                    <button type="button" class="btn btn-primary btn-lg rounded-pill px-4 fw-bold shadow-sm pt-kit-add-btn" id="btnAddCustomKitToCart">
+                        <i class="fas fa-cart-plus me-2"></i> أضف الحقيبة إلى السلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox Zoom Modal -->
+<div class="modal fade" id="kitLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-transparent border-0">
+            <div class="lightbox-stage">
+                <button type="button" class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-3 shadow" data-bs-dismiss="modal" aria-label="إغلاق" style="width:38px;height:38px;z-index:4;">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button type="button" class="gallery-nav-arrow prev d-none" id="lightboxPrevBtn" aria-label="السابق">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <img id="lightboxMainImg" src="" alt="">
+                <button type="button" class="gallery-nav-arrow next d-none" id="lightboxNextBtn" aria-label="التالي">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-50 translate-middle-x mb-3 px-3 py-2 rounded-pill" id="lightboxCounter"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/kits.js"></script>
+</body>
 </html>

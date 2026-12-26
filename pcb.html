@@ -3,53 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طلب خدمات PCB</title>
+    <title>خدمات تصميم وطباعة PCB | متجر Power Tech</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/assets.css">
+
+    <style>
+        .pcb-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 22px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .pcb-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .pcb-service-option {
+            cursor: pointer;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+            height: 100%;
+        }
+        .pcb-service-option:hover {
+            border-color: #0d6efd;
+            background: #eff6ff;
+        }
+        .pcb-service-option.active {
+            border-color: #0d6efd;
+            background: #eff6ff;
+            box-shadow: 0 4px 14px rgba(13, 110, 253, 0.14);
+        }
+        .pcb-spec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.92rem;
+        }
+        .pcb-spec-row:last-child {
+            border-bottom: none;
+        }
+        .pcb-whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+            transition: all 0.25s ease;
+        }
+        .pcb-whatsapp-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(37, 211, 102, 0.36);
+            color: #ffffff;
+        }
+        @media (min-width: 992px) {
+            .pcb-summary-sticky {
+                position: sticky;
+                top: 90px;
+                z-index: 10;
+            }
+        }
+    </style>
 </head>
-<body style="background-color: #f4f7f6;">
+<body>
 
-    <div class="pcb-hero-section text-center py-5 bg-light">
-        <div class="container">
-            <h1 class="fw-bold text-dark mb-3">خدمات تصميم وطباعة الدوائر الإلكترونية (PCB) ⚙️</h1>
-            <p class="text-muted fs-5 mb-4">حوّل أفكارك إلى لوحات حقيقية بأعلى جودة ممكنة. ارفع تفاصيل طلبك وسنقوم بالتنفيذ بأسرع وقت.</p>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" href="index.html">
+            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech Logo">
+            Power Tech
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">الصفحة الرئيسية</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#modern-categories-target">المنتجات والأقسام</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="educational-kits.html">الحقائب التعليمية</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="pcb.html">خدمات PCB</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="track-order.html">تتبع طلبي</a>
+                </li>
+            </ul>
         </div>
     </div>
+</nav>
 
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="pcb-form-card shadow-lg p-4 p-md-5 rounded-4 bg-white">
-                    <h4 class="fw-bold border-bottom pb-3 mb-4"><i class="fas fa-file-signature text-primary"></i> تفاصيل طلب اللوحة</h4>
-                    
-                    <form id="pcbOrderForm">
-                        
-                        <div class="mb-4">
-                            <label class="form-label fw-bold">نوع الخدمة المطلوبة <span class="text-danger">*</span></label>
-                            <select id="serviceType" class="form-select form-select-lg">
-                                <option value="طباعة فقط">طباعة فقط (لدي ملف المخطط جاهز)</option>
-                                <option value="تصميم فقط">تصميم فقط (لدي الفكرة وأحتاج المخطط)</option>
-                                <option value="تصميم وطباعة">تصميم وطباعة (من الفكرة إلى اللوحة)</option>
-                            </select>
+<section class="hero-section">
+    <div class="container">
+        <h1>خدمات تصميم وطباعة اللوحات الإلكترونية (PCB)</h1>
+        <p>حوّل مخططاتك وأفكارك إلى لوحات مطبوعة بدقة عالية، مع تسجيل طلبك ومتابعته مباشرة.</p>
+        <div class="d-flex justify-content-center mt-4 flex-wrap gap-2">
+            <a href="#pcbOrderSection" class="btn btn-primary mt-2">
+                <i class="fas fa-file-signature me-2"></i> قدّم طلب PCB الآن
+            </a>
+            <button type="button" class="btn btn-secondary mt-2" onclick="openWhatsApp('مرحباً! لدي استفسار بخصوص خدمات تصميم وطباعة PCB.')">
+                <i class="fab fa-whatsapp me-2"></i> استشارة فنية عبر واتساب
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="pcbOrderSection" class="pb-5">
+    <div class="container">
+        <form id="pcbOrderForm">
+            <div class="row g-4">
+                <!-- العمود الأيمن: المواصفات + بيانات العميل -->
+                <div class="col-lg-7 d-flex flex-column gap-4">
+                    <!-- بطاقة مواصفات اللوحة -->
+                    <div class="pcb-card p-4">
+                        <div class="pcb-section-header">
+                            <h5 class="fw-bold mb-0">
+                                <i class="fas fa-microchip text-primary me-2"></i> مواصفات اللوحة المطلوبة
+                            </h5>
+                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2">الخطوة 1</span>
                         </div>
 
-                        <div class="row mb-4">
-                            <div class="col-md-6 mb-3 mb-md-0">
-                                <label class="form-label fw-bold">عدد الطبقات (Layers)</label>
-                                <select id="layerCount" class="form-select form-select-lg" disabled style="background-color: #f8f9fa;">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-secondary mb-2">نوع الخدمة المطلوبة <span class="text-danger">*</span></label>
+                            <div class="row g-2" id="pcbServiceCards">
+                                <div class="col-md-4">
+                                    <label class="pcb-service-option active d-block">
+                                        <input type="radio" name="serviceTypeRadio" value="طباعة فقط" class="d-none" checked>
+                                        <div class="fw-bold text-dark mb-1"><i class="fas fa-print text-primary me-1"></i> طباعة فقط</div>
+                                        <div class="small text-muted">لدي ملف المخطط / Gerber جاهز</div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="pcb-service-option d-block">
+                                        <input type="radio" name="serviceTypeRadio" value="تصميم فقط" class="d-none">
+                                        <div class="fw-bold text-dark mb-1"><i class="fas fa-drafting-compass text-primary me-1"></i> تصميم فقط</div>
+                                        <div class="small text-muted">لدي الفكرة وأحتاج رسم المخطط</div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="pcb-service-option d-block">
+                                        <input type="radio" name="serviceTypeRadio" value="تصميم وطباعة" class="d-none">
+                                        <div class="fw-bold text-dark mb-1"><i class="fas fa-layer-group text-primary me-1"></i> تصميم وطباعة</div>
+                                        <div class="small text-muted">تنفيذ كامل من الفكرة للوحة</div>
+                                    </label>
+                                </div>
+                            </div>
+                            <input type="hidden" id="serviceType" value="طباعة فقط">
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">عدد الطبقات (Layers)</label>
+                                <select id="layerCount" class="form-select bg-light" disabled>
                                     <option value="1" selected>طبقة واحدة (Single Layer) - المتاح حالياً</option>
                                     <option value="2">طبقتين (Double Layer)</option>
                                 </select>
-                                <small class="text-muted"><i class="fas fa-info-circle"></i> نعتذر، الطبقات المتعددة غير متوفرة حالياً بسبب نقص المواد الخام.</small>
+                                <small class="text-muted d-block mt-1"><i class="fas fa-info-circle me-1"></i> الطبقات المتعددة غير متوفرة حالياً.</small>
                             </div>
-
                             <div class="col-md-6">
-                                <label class="form-label fw-bold">لون اللوحة (Solder Mask)</label>
-                                <select id="pcbColor" class="form-select form-select-lg" disabled style="background-color: #f8f9fa;">
+                                <label class="form-label fw-bold small text-secondary">لون اللوحة (Solder Mask)</label>
+                                <select id="pcbColor" class="form-select bg-light" disabled>
                                     <option value="بدون لون" selected>بدون لون (نحاس خام) - المتاح حالياً</option>
                                     <option value="أخضر">أخضر (Green)</option>
                                     <option value="أسود">أسود (Black)</option>
@@ -57,33 +188,143 @@
                             </div>
                         </div>
 
-                        <div class="row mb-4">
-                            <div class="col-md-6 mb-3 mb-md-0">
-                                <label class="form-label fw-bold">الأبعاد التقريبية (سم) <span class="text-danger">*</span></label>
-                                <input type="text" id="pcbDimensions" class="form-control form-control-lg" placeholder="مثال: 5x10 سم" required>
-                            </div>
-
+                        <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label class="form-label fw-bold">الكمية المطلوبة <span class="text-danger">*</span></label>
-                                <input type="number" id="pcbQuantity" class="form-control form-control-lg" min="1" value="1" required>
+                                <label class="form-label fw-bold small text-secondary">الأبعاد التقريبية (سم) <span class="text-danger">*</span></label>
+                                <input type="text" id="pcbDimensions" class="form-control" placeholder="مثال: 5×10 سم" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-secondary">الكمية المطلوبة <span class="text-danger">*</span></label>
+                                <input type="number" id="pcbQuantity" class="form-control" min="1" value="1" required>
                             </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label fw-bold">تفاصيل إضافية عن المشروع (اختياري)</label>
-                            <textarea id="pcbNotes" class="form-control" rows="4" placeholder="اكتب أي ملاحظات إضافية، أو اشرح فكرة مشروعك إذا كنت تطلب تصميماً..."></textarea>
+                        <div>
+                            <label class="form-label fw-bold small text-secondary">تفاصيل إضافية عن المشروع (اختياري)</label>
+                            <textarea id="pcbNotes" class="form-control" rows="3" placeholder="اكتب أي ملاحظات إضافية، أو اشرح فكرة مشروعك إذا كنت تطلب تصميماً..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة بيانات العميل والتوصيل -->
+                    <div class="pcb-card p-4">
+                        <div class="pcb-section-header">
+                            <h5 class="fw-bold mb-0">
+                                <i class="fas fa-user-check text-primary me-2"></i> بيانات العميل والتوصيل
+                            </h5>
+                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2">الخطوة 2</span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary">الاسم الكامل <span class="text-danger">*</span></label>
+                                <input type="text" id="pcbCustName" class="form-control" required placeholder="مثال: أحمد محمد">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary">رقم الجوال (واتساب) <span class="text-danger">*</span></label>
+                                <input type="tel" id="pcbCustPhone" class="form-control" dir="ltr" required placeholder="05xxxxxxxx">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-secondary">عنوان التوصيل أو الاستلام <span class="text-danger">*</span></label>
+                                <textarea id="pcbCustAddress" class="form-control" rows="2" required placeholder="المدينة، الحي، اسم الشارع، أقرب معلم..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: ملخص الطلب وتأكيد الإرسال -->
+                <div class="col-lg-5">
+                    <div class="pcb-card p-4 pcb-summary-sticky">
+                        <div class="pcb-section-header">
+                            <h5 class="fw-bold mb-0"><i class="fas fa-clipboard-list text-primary me-2"></i> ملخص طلب PCB</h5>
                         </div>
 
-                        <button type="button" class="btn btn-success btn-lg w-100 fw-bold shadow" onclick="sendPcbWhatsApp()">
-                            <i class="fab fa-whatsapp fs-4 me-2 align-middle"></i> إرسال الطلب وإرفاق الملفات عبر واتساب
+                        <div class="bg-light rounded-4 p-3 border mb-3">
+                            <div class="pcb-spec-row">
+                                <span class="text-muted">نوع الخدمة</span>
+                                <strong id="summaryServiceType" class="text-primary">طباعة فقط</strong>
+                            </div>
+                            <div class="pcb-spec-row">
+                                <span class="text-muted">عدد الطبقات</span>
+                                <strong id="summaryLayers">طبقة واحدة (1)</strong>
+                            </div>
+                            <div class="pcb-spec-row">
+                                <span class="text-muted">لون اللوحة</span>
+                                <strong id="summaryColor">بدون لون (نحاس خام)</strong>
+                            </div>
+                            <div class="pcb-spec-row">
+                                <span class="text-muted">الأبعاد</span>
+                                <strong id="summaryDimensions" class="text-dark">غير محددة بعد</strong>
+                            </div>
+                            <div class="pcb-spec-row">
+                                <span class="text-muted">الكمية</span>
+                                <strong id="summaryQuantity" class="text-dark">1 قطعة</strong>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-primary bg-primary bg-opacity-10 border-0 small mb-4">
+                            <div class="fw-bold mb-1"><i class="fas fa-info-circle me-1"></i> آلية تنفيذ الطلب:</div>
+                            <ul class="mb-0 ps-3">
+                                <li>يتم تسجيل طلبك في لوحة التحكم وإصدار رقم تتبع فوري.</li>
+                                <li>يفتح واتساب لإرسال ملفات المخطط / Gerber وتأكيد التكلفة النهائية.</li>
+                            </ul>
+                        </div>
+
+                        <button type="submit" id="btnPcbSubmit" class="btn pcb-whatsapp-btn btn-lg w-100 rounded-pill fw-bold py-3">
+                            <i class="fab fa-whatsapp fs-5 me-2 align-middle"></i> تأكيد الطلب وإرسال عبر واتساب
                         </button>
 
-                    </form>
+                        <div id="pcbOrderStatus" class="mt-3 d-none"></div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5>عن المتجر</h5>
+                <p>متجر متخصص في توفير أفضل المكونات والأدوات الإلكترونية والحقائب التعليمية وخدمات PCB لتلبية احتياجات الهواة والمحترفين.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>روابط سريعة</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a href="index.html#modern-categories-target">المنتجات والأقسام</a></li>
+                    <li><a href="educational-kits.html">الحقائب التعليمية</a></li>
+                    <li><a href="pcb.html">خدمات PCB</a></li>
+                    <li><a href="track-order.html">تتبع طلبي</a></li>
+                    <li><a href="partner.html">بوابة الفرق الطلابية</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>تابعنا</h5>
+                <div class="social-icons">
+                    <a href="https://facebook.com/shop.powertech" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/shop.powertech" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/970567900922" target="_blank" onclick="openWhatsApp(); return false;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
         </div>
+        <div class="copyright">
+            <p>&copy; 2026 Power Tech. جميع الحقوق محفوظة.</p>
+        </div>
     </div>
+</footer>
 
-    <script src="pcb.js"></script> 
+<a href="cart.html" class="floating-cart-btn">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-badge" id="floating-cart-badge">0</span>
+</a>
+
+<a href="https://wa.me/970567900922" target="_blank" class="floating-whatsapp-btn" onclick="openWhatsApp(); return false;">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/pcb.js"></script>
 </body>
 </html>

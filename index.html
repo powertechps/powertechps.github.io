@@ -3,297 +3,505 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر Power Tech</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Power Tech | متجر المكونات الإلكترونية والأنظمة الذكية</title>
+    <meta name="description" content="متجر Power Tech - وجهتك المتكاملة للمكونات الإلكترونية، المتحكمات، المعدات، الحقائب التعليمية، وخدمات تصميم وطباعة PCB.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/assets.css">
     <link rel="stylesheet" href="assets/css/cards.css">
-    <link rel="stylesheet" href="assets/css/modal.css">
-
-    <style>
-        /* تحسينات إضافية لتجربة المستخدم */
-        html {
-            scroll-behavior: smooth; /* تجعل التنقل بين الأقسام انسيابياً */
-        }
-        
-        /* تضمن ظهور العناوين بشكل كامل ولا تغطيها الـ Navbar الثابتة */
-        section {
-            scroll-margin-top: 80px; 
-        }
-
-        /* تنسيق بسيط لصور الأقسام التي لم تضف لها رابط بعد */
-        .category-icon img[src="#"] {
-            opacity: 0.3;
-            filter: grayscale(1);
-        }
-    </style>
 </head>
-<body>
+<body class="pt-home-body">
 
-<nav class="navbar navbar-expand-lg">
+<!-- شريط التنقل الزجاجي المتجاوب -->
+<nav class="navbar navbar-expand-lg pt-navbar sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="index.html">
-            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech Logo">
-            Power Tech
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech Logo" class="pt-brand-logo">
+            <span class="pt-brand-name">Power Tech</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+            <a href="cart.html" class="pt-nav-cart-btn d-none d-sm-inline-flex" aria-label="سلة المشتريات">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="d-none d-md-inline">السلة</span>
+            </a>
+            <button class="navbar-toggler pt-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="فتح القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 pt-nav-list">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="index.html">الصفحة الرئيسية</a>
+                    <a class="nav-link active" aria-current="page" href="index.html">الرئيسية</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">الإلكترونيات</a>
-                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="electronic-parts.html">جميع القطع الإلكترونية</a></li>
+                    <ul class="dropdown-menu pt-dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#modern-categories-target" onclick="filterCategory('الكل')"><i class="fas fa-th-large me-2 text-primary"></i>جميع القطع الإلكترونية</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="resistors.html">المقاومات</a></li>
-                        <li><a class="dropdown-item" href="relays.html">الريليهات</a></li>
+                        <li><a class="dropdown-item" href="#modern-categories-target" onclick="filterCategory('Resistors')">المقاومات</a></li>
+                        <li><a class="dropdown-item" href="#modern-categories-target" onclick="filterCategory('Capacitors')">المكثفات</a></li>
+                        <li><a class="dropdown-item" href="#modern-categories-target" onclick="filterCategory('Integrated Circuits')">الدوائر المتكاملة</a></li>
+                        <li><a class="dropdown-item" href="#modern-categories-target" onclick="filterCategory('Controllers')">المتحكمات</a></li>
+                        <li><a class="dropdown-item" href="#modern-categories-target" onclick="filterCategory('Relays')">الريليهات</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="#">المعدات والأدوات</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">الحقائب التعليمية</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">خدمات PCB</a></li>
+                <li class="nav-item"><a class="nav-link" href="tools.html">المعدات والأدوات</a></li>
+                <li class="nav-item"><a class="nav-link" href="educational-kits.html">الحقائب التعليمية</a></li>
+                <li class="nav-item"><a class="nav-link" href="pcb.html">خدمات PCB</a></li>
+                <li class="nav-item"><a class="nav-link" href="track-order.html">تتبع طلبي</a></li>
             </ul>
         </div>
     </div>
 </nav>
 
-<section class="hero-section">
-    <div class="container">
-        <h1>مرحباً بك في عالم الإلكترونيات!</h1>
-        <p>أفضل المكونات والأدوات الإلكترونية في مكان واحد.</p>
-        <div class="d-flex justify-content-center mt-4 flex-wrap">
-            <a href="#main-categories-grid" class="btn btn-primary mt-2">
-                <i class="fas fa-shopping-basket me-2"></i> استكشف منتجاتنا
-            </a>
-            <a href="#" class="btn btn-secondary mt-2">
-                <i class="fas fa-microchip me-2"></i> خدمات طباعة وتصميم PCB
-            </a>
+<!-- القسم الترحيبي الفخم (Hero Section) -->
+<header class="hero-section pt-hero">
+    <div class="pt-hero-grid-bg" aria-hidden="true"></div>
+    <div class="pt-hero-glow pt-hero-glow-1" aria-hidden="true"></div>
+    <div class="pt-hero-glow pt-hero-glow-2" aria-hidden="true"></div>
+
+    <div class="container position-relative z-2">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7 text-center text-lg-start">
+                <div class="pt-hero-badge mb-3">
+                    <span class="pt-pulse-dot"></span>
+                    <span>متجر ومختبر الهندسة الإلكترونية المتكامل</span>
+                </div>
+                <h1 class="pt-hero-title mb-3">
+                    اصنع مشروعك القادم <span class="pt-gradient-text">بدقة واحترافية</span>
+                </h1>
+                <p class="pt-hero-subtitle mb-4">
+                    كل ما تحتاجه من مكونات إلكترونية أصلية، متحكمات دقيقة، أدوات فحص ولحام، وحقائب تعليمية — مع خدمات تصميم وطباعة لوحات PCB بجودة عالية.
+                </p>
+
+                <!-- شريط البحث المدمج لسهولة الوصول الفوري على الموبايل واللابتوب -->
+                <div class="pt-hero-search-box mb-4 mx-auto mx-lg-0">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" id="searchInput" class="form-control" placeholder="ابحث عن قطعة، متحكم، أو أداة (مثال: Arduino, ESP32, 10k)...">
+                        <a href="#products-section" class="btn btn-primary pt-search-go-btn" aria-label="عرض النتائج">
+                            <span>تصفح</span>
+                            <i class="fas fa-arrow-left ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center justify-content-lg-start flex-wrap gap-3">
+                    <a href="#modern-categories-target" class="btn btn-primary pt-btn-primary">
+                        <i class="fas fa-microchip me-2"></i> استكشف المنتجات
+                    </a>
+                    <a href="pcb.html" class="btn btn-secondary pt-btn-glass">
+                        <i class="fas fa-layer-group me-2"></i> خدمات طباعة PCB
+                    </a>
+                </div>
+            </div>
+
+            <!-- بطاقة المزايا الهندسية على اللابتوب وشريط متراص على الموبايل -->
+            <div class="col-lg-5">
+                <div class="pt-hero-showcase">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="pt-stat-card">
+                                <div class="pt-stat-icon bg-primary-soft text-primary">
+                                    <i class="fas fa-check-double"></i>
+                                </div>
+                                <h3>قطع أصلية</h3>
+                                <p>مكونات مفحوصة ومطابقة للمواصفات القياسية</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="pt-stat-card">
+                                <div class="pt-stat-icon bg-cyan-soft text-info">
+                                    <i class="fas fa-shipping-fast"></i>
+                                </div>
+                                <h3>توصيل سريع</h3>
+                                <p>تجهيز وشحن آمن لجميع المناطق</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="pt-stat-card">
+                                <div class="pt-stat-icon bg-emerald-soft text-success">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h3>استشارة تقنية</h3>
+                                <p>دعم هندسي لاختيار البدائل المناسبة</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="pt-stat-card">
+                                <div class="pt-stat-icon bg-amber-soft text-warning">
+                                    <i class="fas fa-drafting-compass"></i>
+                                </div>
+                                <h3>حلول PCB</h3>
+                                <p>تنفيذ لوحات الدوائر المطبوعة بدقة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-</section>
+</header>
 
-<section class="main-categories-grid" id="main-categories-grid">
+<!-- بوابة الأقسام الرئيسية (4 بطاقات متناسقة: 2×2 على الموبايل و4×1 على اللابتوب) -->
+<section class="pt-section-space" id="main-categories-grid">
     <div class="container">
-        <h2>تسوق حسب الفئة</h2>
-        <div class="row text-center g-4">
-            <div class="col-md-4 col-sm-6">
-                <a href="#modern-categories-target" style="text-decoration:none;">
-                    <div class="main-category-card">
+        <div class="pt-section-header text-center mb-4 mb-lg-5">
+            <span class="pt-eyebrow">أقسام المتجر</span>
+            <h2 class="pt-section-title">تصفح حسب التخصص</h2>
+            <p class="pt-section-desc">اختر المسار المناسب لمشروعك من بين مجموعتنا المتكاملة</p>
+        </div>
+
+        <div class="row g-3 g-lg-4">
+            <div class="col-6 col-lg-3">
+                <a href="#modern-categories-target" onclick="filterCategory('الكل')" class="pt-gateway-card">
+                    <div class="pt-gateway-icon">
                         <i class="fas fa-microchip"></i>
-                        <h3>القطع الإلكترونية</h3>
-                        <p>مقامات، مكثفات، دوائر متكاملة، والمزيد.</p>
                     </div>
+                    <h3>القطع الإلكترونية</h3>
+                    <p>مقاومات، مكثفات، دوائر متكاملة، ومتحكمات</p>
+                    <span class="pt-gateway-link">تصفح القطع <i class="fas fa-arrow-left"></i></span>
                 </a>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="#" style="text-decoration:none;">
-                    <div class="main-category-card">
+
+            <div class="col-6 col-lg-3">
+                <a href="tools.html" class="pt-gateway-card">
+                    <div class="pt-gateway-icon pt-icon-cyan">
                         <i class="fas fa-tools"></i>
-                        <h3>المعدات والأدوات</h3>
-                        <p>أجهزة قياس، مكاوي لحام، وأدوات يدوية.</p>
                     </div>
+                    <h3>المعدات والأدوات</h3>
+                    <p>أجهزة قياس، مكاوي لحام، وأدوات صيانة دقيقة</p>
+                    <span class="pt-gateway-link">استعرض الأدوات <i class="fas fa-arrow-left"></i></span>
                 </a>
             </div>
-            <div class="col-md-4 col-sm-6">
-                <a href="#" style="text-decoration:none;">
-                    <div class="main-category-card">
+
+            <div class="col-6 col-lg-3">
+                <a href="educational-kits.html" class="pt-gateway-card">
+                    <div class="pt-gateway-icon pt-icon-emerald">
                         <i class="fas fa-box-open"></i>
-                        <h3>الحقائب التعليمية</h3>
-                        <p>ابدأ مشروعك القادم مع حقائبنا الشاملة.</p>
                     </div>
+                    <h3>الحقائب التعليمية</h3>
+                    <p>حقائب مشاريع متكاملة للهواة والطلبة</p>
+                    <span class="pt-gateway-link">اكتشف الحقائب <i class="fas fa-arrow-left"></i></span>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <a href="pcb.html" class="pt-gateway-card">
+                    <div class="pt-gateway-icon pt-icon-amber">
+                        <i class="fas fa-bezier-curve"></i>
+                    </div>
+                    <h3>خدمات PCB</h3>
+                    <p>تصميم وطباعة اللوحات الإلكترونية باحترافية</p>
+                    <span class="pt-gateway-link">اطلب الخدمة <i class="fas fa-arrow-left"></i></span>
                 </a>
             </div>
         </div>
     </div>
 </section>
-    
-<section id="modern-categories-target" class="modern-categories py-4 bg-light mb-4">
+
+<!-- مختارات المتجر (الأكثر طلباً / وصل حديثاً / عروض) -->
+<section id="storeHighlightsSection" class="pt-section-space d-none">
     <div class="container">
-        <h4 class="fw-bold mb-3">تصفح الأقسام</h4>
-        
-        <div class="category-scroll-container">
-            
-            <div class="category-item active" onclick="filterCategory('الكل')">
-                <div class="category-icon">
-                    <i class="fas fa-th-large"></i>
+        <div class="pt-highlights-shell">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <span class="pt-eyebrow mb-1 d-inline-block">ترشيحاتنا لك</span>
+                    <h2 class="pt-section-title fs-3 mb-0"><i class="fas fa-fire text-danger me-2"></i>مختارات المتجر</h2>
                 </div>
-                <span class="category-name">الكل</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Resistors')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/tCQQMYX1/12957965.png" alt="المقاومات">
+                <div class="pt-tabs-scroll" role="group" id="highlightsTabGroup">
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 active" data-highlight="trending" onclick="switchHighlightTab('trending', this)">
+                        🔥 الأكثر طلباً
+                    </button>
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" data-highlight="new" onclick="switchHighlightTab('new', this)">
+                        ✨ وصل حديثاً
+                    </button>
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" data-highlight="offers" onclick="switchHighlightTab('offers', this)">
+                        🏷️ عروض محدودة
+                    </button>
                 </div>
-                <span class="category-name">المقاومات</span>
             </div>
-
-            <div class="category-item" onclick="filterCategory('Potentiometers')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/VLqQQm6K/11238096.png" alt="مقاومات متغيرة">
-                </div>
-                <span class="category-name">مقاومات متغيرة</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Capacitors')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/mZ6WN8nS/4860243.webp" alt="المكثفات">
-                </div>
-                <span class="category-name">المكثفات</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Integrated Circuits')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/FKvMsqfh/5789697.png" alt="الدوائر المتكاملة">
-                </div>
-                <span class="category-name">دوائر متكاملة</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Diodes')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/YqGKXQKB/12957960.png" alt="الديودات">
-                </div>
-                <span class="category-name">الديودات</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Transistors')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/KzBQkcCV/illustration-of-transistor-vector-removebg-preview.png" alt="الترانزستورات">
-                </div>
-                <span class="category-name">ترانزستورات</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Controllers')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/HkKLk93f/processor-1.png" alt="متحكمات">
-                </div>
-                <span class="category-name">متحكمات</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Voltage Regulators')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/PJHymsjq/362-3626977-d13003-transistor-hd-png-download-removebg-preview.png" alt="منظمات جهد">
-                </div>
-                <span class="category-name">منظمات جهد</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Connectors')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/xTv7Cf5Y/connector.png" alt="الموصلات">
-                </div>
-                <span class="category-name">الموصلات</span>
-            </div>
-
-            <div class="category-item" onclick="filterCategory('Relays')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/6qn9qkjS/relay.png" alt="الريلهات">
-                </div>
-                <span class="category-name">الريلهات</span>
-            </div>
-            
-            <div class="category-item" onclick="filterCategory('Development Boards')">
-                <div class="category-icon">
-                    <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" style="width:30px; height:auto; opacity: 0.5;" alt="Arduino">
-                </div>
-                <span class="category-name">Arduino</span>
-            </div>
-            
-            <div class="category-item" onclick="filterCategory('Power Modules / DC-DC Converters')">
-                <div class="category-icon">
-                    <i class="fas fa-bolt text-warning"></i>
-                </div>
-                <span class="category-name">Power Modules</span>
-            </div>
+            <div class="row" id="highlights-container"></div>
         </div>
     </div>
 </section>
 
-<div class="container mb-4">
-    <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-            <div class="input-group shadow-sm rounded-pill overflow-hidden border">
-                <span class="input-group-text bg-white border-0 text-primary px-4">
-                    <i class="fas fa-search"></i>
-                </span>
-                <input type="text" id="searchInput" class="form-control border-0 py-3 shadow-none" placeholder="ابحث عن منتجك المفضل هنا...">
+<!-- مستكشف الأقسام والتصنيفات التفاعلي -->
+<section id="modern-categories-target" class="modern-categories pt-categories-section">
+    <div class="container">
+        <div class="pt-categories-box">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div>
+                    <h4 class="fw-bold mb-1">تصفح الأقسام الدقيقة</h4>
+                    <span class="small text-muted" id="activeCategoryBreadcrumb"></span>
+                </div>
+                <span class="pt-swipe-hint d-md-none"><i class="fas fa-hand-pointer me-1"></i> اسحب للتصفح</span>
             </div>
+            
+            <div class="category-bar-wrapper">
+                <button type="button" class="cat-scroll-btn" onclick="scrollCategoryBar(1)" aria-label="السابق">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="category-scroll-container flex-grow-1">
+                    <div class="category-item active" onclick="filterCategory('الكل')">
+                        <div class="category-icon">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <span class="category-name">الكل</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Resistors')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/tCQQMYX1/12957965.png" alt="المقاومات">
+                        </div>
+                        <span class="category-name">المقاومات</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Potentiometers')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/VLqQQm6K/11238096.png" alt="مقاومات متغيرة">
+                        </div>
+                        <span class="category-name">مقاومات متغيرة</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Capacitors')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/mZ6WN8nS/4860243.webp" alt="المكثفات">
+                        </div>
+                        <span class="category-name">المكثفات</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Integrated Circuits')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/FKvMsqfh/5789697.png" alt="الدوائر المتكاملة">
+                        </div>
+                        <span class="category-name">دوائر متكاملة</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Diodes')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/YqGKXQKB/12957960.png" alt="الديودات">
+                        </div>
+                        <span class="category-name">الديودات</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Transistors')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/KzBQkcCV/illustration-of-transistor-vector-removebg-preview.png" alt="الترانزستورات">
+                        </div>
+                        <span class="category-name">ترانزستورات</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Controllers')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/HkKLk93f/processor-1.png" alt="متحكمات">
+                        </div>
+                        <span class="category-name">متحكمات</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Voltage Regulators')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/PJHymsjq/362-3626977-d13003-transistor-hd-png-download-removebg-preview.png" alt="منظمات جهد">
+                        </div>
+                        <span class="category-name">منظمات جهد</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Connectors')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/xTv7Cf5Y/connector.png" alt="الموصلات">
+                        </div>
+                        <span class="category-name">الموصلات</span>
+                    </div>
+
+                    <div class="category-item" onclick="filterCategory('Relays')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/6qn9qkjS/relay.png" alt="الريليهات">
+                        </div>
+                        <span class="category-name">الريليهات</span>
+                    </div>
+                    
+                    <div class="category-item" onclick="filterCategory('Development Boards')">
+                        <div class="category-icon">
+                            <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" style="width:30px; height:auto; opacity: 0.6;" alt="Arduino">
+                        </div>
+                        <span class="category-name">Arduino</span>
+                    </div>
+                    
+                    <div class="category-item" onclick="filterCategory('Power Modules / DC-DC Converters')">
+                        <div class="category-icon">
+                            <i class="fas fa-bolt text-warning"></i>
+                        </div>
+                        <span class="category-name">Power Modules</span>
+                    </div>
+                </div>
+                <button type="button" class="cat-scroll-btn" onclick="scrollCategoryBar(-1)" aria-label="التالي">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <div id="subCategoryBar" class="sub-categories-bar d-none"></div>
+            <div id="specificCategoryBar" class="sub-categories-bar level-specific d-none"></div>
         </div>
     </div>
-</div> 
+</section>
 
-<section class="latest-products py-5">
+<!-- شبكة المنتجات -->
+<section class="latest-products pt-products-section" id="products-section">
     <div class="container">
-        <h2 class="text-center mb-4">أحدث المنتجات</h2>
+        <div class="pt-section-header text-center mb-4 mb-lg-5">
+            <span class="pt-eyebrow">كتالوج المتجر</span>
+            <h2 class="pt-section-title">أحدث المنتجات</h2>
+            <p class="pt-section-desc">اضغط على أي منتج لعرض المواصفات التقنية الكاملة وإضافته إلى سلتك</p>
+        </div>
+
         <div class="row" id="products-container">
-            <div class="col-12 text-center">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">جاري التحميل...</span>
+            <!-- تحميل هيكلي أنيق (Skeleton Loading) -->
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="pro-product-card p-3">
+                    <div class="skeleton skeleton-img mb-3"></div>
+                    <div class="skeleton skeleton-category"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div class="skeleton skeleton-price"></div>
+                        <div class="skeleton skeleton-btn"></div>
+                    </div>
                 </div>
-                <p>جاري جلب المنتجات من المخزن...</p>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4 d-none d-md-block">
+                <div class="pro-product-card p-3">
+                    <div class="skeleton skeleton-img mb-3"></div>
+                    <div class="skeleton skeleton-category"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div class="skeleton skeleton-price"></div>
+                        <div class="skeleton skeleton-btn"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4 d-none d-lg-block">
+                <div class="pro-product-card p-3">
+                    <div class="skeleton skeleton-img mb-3"></div>
+                    <div class="skeleton skeleton-category"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div class="skeleton skeleton-price"></div>
+                        <div class="skeleton skeleton-btn"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4 d-none d-xl-block">
+                <div class="pro-product-card p-3">
+                    <div class="skeleton skeleton-img mb-3"></div>
+                    <div class="skeleton skeleton-category"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div class="skeleton skeleton-price"></div>
+                        <div class="skeleton skeleton-btn"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 d-none" id="loadMoreProductsWrap">
+            <button type="button" id="btnLoadMoreProducts" class="btn btn-outline-primary rounded-pill px-5 py-2 fw-bold shadow-sm" onclick="loadMoreProducts()">
+                <i class="fas fa-plus-circle me-1"></i> عرض المزيد من المنتجات
+            </button>
+            <div class="small text-muted mt-2" id="productsShowingCount"></div>
+        </div>
+    </div>
+</section>
+
+<!-- قسم التواصل والدعم الهندسي -->
+<section class="container pt-cta-container">
+    <div class="cta-section pt-cta-banner">
+        <div class="row align-items-center g-4 text-center text-lg-start">
+            <div class="col-lg-8">
+                <span class="pt-cta-badge mb-2 d-inline-block"><i class="fas fa-bolt me-1"></i> دعم هندسي مباشر</span>
+                <h2 class="fw-bold mb-2">هل تبحث عن قطعة غير متوفرة أو استشارة لمشروعك؟</h2>
+                <p class="mb-0 text-white-50">فريقنا الهندسي جاهز لمساعدتك في اختيار المكونات وتوفير الطلبات الخاصة والفرق الطلابية.</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+                <div class="d-flex flex-wrap justify-content-center justify-content-lg-end gap-2">
+                    <button class="btn btn-light" onclick="openWhatsApp()">
+                        <i class="fab fa-whatsapp me-2"></i> تواصل عبر واتساب
+                    </button>
+                    <a href="partner.html" class="btn pt-btn-partner">
+                        <i class="fas fa-users me-1"></i> الفرق الطلابية
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="cta-section">
+<!-- التذييل الفخم -->
+<footer class="main-footer pt-footer">
     <div class="container">
-        <h2>هل تحتاج إلى مساعدة؟</h2>
-        <p>فريقنا المختص جاهز للإجابة على جميع استفساراتك.</p>
-        <button class="btn btn-light mt-4" onclick="openWhatsApp()">تواصل معنا</button>
-    </div>
-</section>
-
-<footer class="main-footer">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <h5>عن المتجر</h5>
-                <p>متجر متخصص في توفير أفضل المكونات والأدوات الإلكترونية لتلبية احتياجات الهواة والمحترفين.</p>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="https://i.postimg.cc/ZRRqjsfs/logo-powertech.png" alt="Power Tech" class="pt-footer-logo">
+                    <h5 class="mb-0">Power Tech</h5>
+                </div>
+                <p class="pt-footer-about">متجر متخصص في توفير المكونات الإلكترونية الأصلية، المعدات، الحقائب التعليمية، وخدمات تصنيع اللوحات المطبوعة لتلبية احتياجات المهندسين والهواة.</p>
             </div>
-            <div class="col-md-4 mb-4">
+            <div class="col-lg-3 col-md-6 col-6">
                 <h5>روابط سريعة</h5>
-                <ul class="list-unstyled">
+                <ul class="pt-footer-links">
                     <li><a href="index.html">الصفحة الرئيسية</a></li>
-                    <li><a href="electronic-parts.html">المنتجات</a></li>
-                    <li><a href="#">سياسة الخصوصية</a></li>
-                    <li><a href="#">شروط الاستخدام</a></li>
+                    <li><a href="#modern-categories-target">المنتجات والأقسام</a></li>
+                    <li><a href="educational-kits.html">الحقائب التعليمية</a></li>
+                    <li><a href="tools.html">المعدات والأدوات</a></li>
                 </ul>
             </div>
-            <div class="col-md-4 mb-4">
+            <div class="col-lg-3 col-md-6 col-6">
+                <h5>خدماتنا</h5>
+                <ul class="pt-footer-links">
+                    <li><a href="pcb.html">خدمات PCB</a></li>
+                    <li><a href="track-order.html">تتبع طلبي</a></li>
+                    <li><a href="partner.html">بوابة الفرق الطلابية</a></li>
+                    <li><a href="cart.html">سلة المشتريات</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-6">
                 <h5>تابعنا</h5>
-                <div class="social-icons">
-                    <a href="https://facebook.com/shop.powertech" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/shop.powertech" target="_blank"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <div class="social-icons d-flex gap-2 mt-2">
+                    <a href="https://facebook.com/shop.powertech" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/shop.powertech" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/970567900922" target="_blank" rel="noopener noreferrer" onclick="openWhatsApp(); return false;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
         </div>
         <div class="copyright">
-            <p>&copy; 2024 Power Tech. جميع الحقوق محفوظة.</p>
+            <p class="mb-0">&copy; 2026 Power Tech. جميع الحقوق محفوظة.</p>
         </div>
     </div>
 </footer>
 
-<a href="cart.html" class="floating-cart-btn">
+<!-- الأزرار العائمة -->
+<a href="cart.html" class="floating-cart-btn" aria-label="سلة المشتريات">
     <i class="fas fa-shopping-cart"></i>
     <span class="cart-badge" id="floating-cart-badge">0</span>
 </a>
 
-<a href="https://wa.me/970567900922" target="_blank" class="floating-whatsapp-btn">
+<a href="https://wa.me/970567900922" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" aria-label="تواصل عبر واتساب" onclick="openWhatsApp(); return false;">
     <i class="fab fa-whatsapp"></i>
 </a>
 
+<!-- نافذة تفاصيل المنتج -->
 <div id="productModal" class="pro-modal-overlay">
     <div class="pro-modal-content">
-        <button class="pro-modal-close" onclick="closeProductModal()">
+        <button class="pro-modal-close" aria-label="إغلاق نافذة المنتج" onclick="closeProductModal()">
             <i class="fas fa-times"></i>
         </button>
         <div id="modalBodyContent" class="pro-modal-body"></div>
